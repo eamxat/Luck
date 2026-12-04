@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120a30">
+<title>Luck (2002) — Vice City Xatspace</title>
+<link rel="icon" href="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/cursor.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&family=Russo+One&family=Yellowtail&family=Zilla+Slab:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+:root{
+  --R:https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main;
+  --sky-cyan:#3bb4e5;
+  --blue:#4a6fc4;
+  --vio:#8b55c8;
+  --plum:#5c2d91;
+  --pink:#ff5ea8;
+  --coral:#ff7e79;
+  --peach:#ff9a8a;
+  --org:#ff9452;
+  --gold:#ffd670;
+  --cyan:#38e8d6;
+  --ink:#140b30;
+  --s1:#3f7ec8;
+  --s2:#b862b5;
+  --s3:#ff9452;
+  --sunx:50%;
+  --glass:rgba(28,14,56,.52);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{
+  scrollbar-width:thin;
+  scrollbar-color:#ff5ea8 #140b30;
+}
+html::-webkit-scrollbar{
+  width:10px;
+  height:10px;
+}
+html::-webkit-scrollbar-track{
+  background:linear-gradient(180deg,#140b30 0%,#211044 50%,#140b30 100%);
+  box-shadow:inset 0 0 6px rgba(0,0,0,.55);
+}
+html::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--org) 0%,var(--pink) 52%,var(--vio) 100%);
+  border-radius:999px;
+  border:2px solid #140b30;
+  box-shadow:inset 0 1px 0 rgba(255,243,204,.45),0 0 10px rgba(255,94,168,.35);
+  transition:background .25s ease,box-shadow .25s ease;
+}
+html::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,var(--gold) 0%,var(--pink) 50%,#9b6bff 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 0 14px rgba(255,94,168,.6);
+}
+html::-webkit-scrollbar-thumb:active{
+  background:linear-gradient(180deg,#ffe08a 0%,#ff7eb8 52%,#a87bff 100%);
+}
+html::-webkit-scrollbar-corner{
+  background:#140b30;
+}
+html,body{
+  margin:0;
+  min-height:100%;
+  background:var(--ink);
+  color:#fff;
+  font-family:Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body{position:relative}
+body.intro-open{overflow:hidden}
+img{image-rendering:auto}
+
+/* ===== PANTALLA DE INICIO (INTRO / WELCOME) ===== */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  background:#090418;
+  overflow:hidden;
+  transition:opacity .95s cubic-bezier(.4,0,.2,1),transform .95s cubic-bezier(.4,0,.2,1),visibility .95s;
+}
+#intro.out{
+  opacity:0;
+  transform:scale(1.04);
+  visibility:hidden;
+  pointer-events:none;
+}
+.scr{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 1s ease,visibility 1s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+.scr.on{opacity:1;visibility:visible}
+#s0{
+  background:radial-gradient(ellipse at 50% 54%,#2a1048 0%,#0b041c 62%,#000 100%);
+  cursor:pointer;
+}
+#s0 .pr{
+  font:700 clamp(10px,2.2vmin,13px) Inter,sans-serif;
+  letter-spacing:.72em;
+  text-transform:uppercase;
+  color:rgba(255,243,210,.88);
+  margin-top:8px;
+  padding-left:.72em;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity 1.2s .9s ease,transform 1.2s .9s ease;
+}
+#s0.on .pr{opacity:.9;transform:none}
+
+/* ===== VIDEO DE INTRODUCCIÓN (previo a «Luck presents») ===== */
+#sv{
+  background:radial-gradient(ellipse at 50% 50%,#1a0d33 0%,#090418 68%,#020108 100%);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#sv video{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transform:translate(-50%,-50%) translateZ(0);
+  background:transparent;
+  opacity:0;
+  transition:opacity 1.1s ease;
+  pointer-events:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#sv.play video{opacity:1}
+/* Si el video no llena la pantalla (otra proporción), sus bordes se funden con el fondo en lugar de cortarse en seco */
+#sv.feather video{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 2.2%,rgba(0,0,0,.8) 4.6%,#000 7.5%,#000 92.5%,rgba(0,0,0,.8) 95.4%,rgba(0,0,0,.35) 97.8%,transparent 100%),
+                    linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 2.8%,rgba(0,0,0,.8) 5.8%,#000 9.5%,#000 90.5%,rgba(0,0,0,.8) 94.2%,rgba(0,0,0,.35) 97.2%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 2.2%,rgba(0,0,0,.8) 4.6%,#000 7.5%,#000 92.5%,rgba(0,0,0,.8) 95.4%,rgba(0,0,0,.35) 97.8%,transparent 100%),
+             linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 2.8%,rgba(0,0,0,.8) 5.8%,#000 9.5%,#000 90.5%,rgba(0,0,0,.8) 94.2%,rgba(0,0,0,.35) 97.2%,transparent 100%);
+  mask-composite:intersect;
+}
+/* Viñeta radial sutil: oscurece solo las esquinas */
+#sv .sv-vig{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:radial-gradient(ellipse farthest-corner at 50% 50%,transparent 56%,rgba(9,4,24,.16) 72%,rgba(9,4,24,.42) 88%,rgba(9,4,24,.66) 100%);
+}
+/* indicador de carga: visible desde el primer instante hasta que aparece el primer fotograma */
+#sv .sv-load{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:34px;
+  height:34px;
+  margin:-17px 0 0 -17px;
+  border-radius:50%;
+  border:2px solid rgba(255,243,210,.16);
+  border-top-color:rgba(255,243,210,.78);
+  animation:svSpin .9s linear infinite;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+#sv.play .sv-load{opacity:0}
+@keyframes svSpin{to{transform:rotate(360deg)}}
+
+#s1{
+  background:#120a30;
+  overflow:hidden;
+  justify-content:space-between;
+  padding:calc(env(safe-area-inset-top,0px) + 18px) 20px calc(env(safe-area-inset-bottom,0px) + 28px);
+}
+#s1 .sbg{position:absolute;inset:0;z-index:0}
+#s1 .sbg i{
+  position:absolute;
+  inset:-4%;
+  background-size:cover;
+  background-position:center 38%;
+  opacity:0;
+  animation:bgFade 24s infinite,kb 24s infinite alternate ease-in-out;
+}
+#s1 .sbg i:nth-child(1){animation-delay:-2s,0s}
+#s1 .sbg i:nth-child(2){animation-delay:6s,-6s}
+#s1 .sbg i:nth-child(3){animation-delay:14s,-12s}
+#s1 .sg{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,214,158,.18) 0%,rgba(255,79,163,.1) 46%,rgba(18,10,48,.48) 100%),
+    linear-gradient(180deg,rgba(18,10,48,.58) 0%,rgba(18,10,48,.14) 26%,rgba(18,10,48,.1) 54%,rgba(18,10,48,.82) 86%,#120a30 100%);
+  pointer-events:none;
+}
+#s1 .s1-top{
+  position:relative;
+  z-index:5;
+  width:100%;
+  max-width:1160px;
+  min-height:clamp(24px,4.2vmin,34px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  opacity:0;
+  transform:translateY(-10px);
+  transition:opacity 1.1s .2s ease,transform 1.1s .2s ease;
+}
+#s1.on .s1-top{opacity:1;transform:none}
+#s1 .s1-logo-wrap{
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity 1s .75s ease,transform 1s .75s ease;
+}
+#s1.on .s1-logo-wrap{opacity:1;transform:none}
+#s1 .s1-logo{width:clamp(136px,22vmin,210px);height:auto;display:block;filter:drop-shadow(0 8px 22px rgba(18,6,42,.6))}
+#s1 .vtr{
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  height:clamp(22px,4.2vmin,32px);
+}
+#s1 .rbox{
+  position:relative;
+  z-index:2;
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  pointer-events:none;
+}
+#s1 .rbox::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:8%;
+  width:min(82vw,540px);
+  height:74%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 55%,rgba(255,232,184,.36),rgba(255,79,163,.18) 46%,transparent 72%);
+}
+#s1 .r2{
+  position:relative;
+  width:auto;
+  height:auto;
+  max-width:min(90vw,560px);
+  max-height:100%;
+  object-fit:contain;
+  object-position:50% 100%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.92) 66%,rgba(0,0,0,.74) 74%,rgba(0,0,0,.48) 82%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.06) 96%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 58%,rgba(0,0,0,.92) 66%,rgba(0,0,0,.74) 74%,rgba(0,0,0,.48) 82%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.06) 96%,transparent 100%);
+  filter:drop-shadow(0 18px 28px rgba(18,6,48,.52));
+  opacity:0;
+  transform:translateY(20px) scale(.97);
+  transition:opacity 1.3s .35s ease,transform 1.5s .35s cubic-bezier(.2,.8,.2,1);
+}
+#s1.on .r2{opacity:1;transform:none}
+#s1 .sg2{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:46%;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,10,48,0) 0%,rgba(18,10,48,.08) 24%,rgba(18,10,48,.28) 48%,rgba(18,10,48,.58) 70%,rgba(18,10,48,.86) 88%,#120a30 100%);
+}
+#s1 .wl{
+  position:relative;
+  z-index:5;
+  margin-top:clamp(-64px,-7vh,-26px);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(12px,1.8vh,18px);
+  flex-shrink:0;
+}
+#s1 .w1{
+  font-family:Inter,system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(10px,1.85vmin,13px);
+  letter-spacing:.36em;
+  text-transform:uppercase;
+  color:#fff3c4;
+  text-shadow:0 2px 14px rgba(18,10,48,.85);
+  padding-left:.36em;
+  margin-bottom:0;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity 1s .6s ease,transform 1s .6s ease;
+}
+#s1.on .w1{opacity:1;transform:none}
+/* XATSPACE: mismo neón y misma tipografía cursiva original (.nt → Yellowtail, igual que LUCK y los demás neones).
+   Solo se neutraliza el relleno/espaciado heredado para no alterar la posición ni la altura de la línea. */
+#s1 .w1 .xn{
+  font-weight:400;
+  font-size:1.9em;
+  letter-spacing:0;
+  text-transform:none;
+  line-height:.63;
+  padding:0;
+  vertical-align:baseline;
+  text-shadow:none;
+}
+#s1 .w1 .xn .L:not(:first-child){left:0;top:0}
+/* Neón realista: núcleo blanco-caliente, tubo rosa saturado, halo cercano, difusión amplia y rebote de luz sobre la pared. */
+#s1 .w1 .xn .g3{color:rgba(255,34,148,.66);filter:blur(.58em)}
+#s1 .w1 .xn .g2{
+  color:rgba(255,66,172,.96);
+  filter:blur(.1em);
+  text-shadow:0 0 .16em rgba(255,44,158,.95),0 0 .38em rgba(255,30,145,.7);
+}
+#s1 .w1 .xn .c{
+  color:#fff8fd;
+  -webkit-text-stroke:.016em #ffc2e8;
+  text-shadow:0 0 .018em #fff,0 0 .07em rgba(255,216,241,.95),0 0 .14em rgba(255,112,198,.9),0 0 .3em rgba(255,52,162,.72);
+}
+#s1 .w1 .xn::before{
+  inset:-95% -42%;
+  background:radial-gradient(ellipse at center,rgba(255,50,155,.36),rgba(255,50,155,.15) 38%,rgba(255,50,155,.05) 62%,transparent 80%);
+}
+#s1 .w1 .xn::after{
+  content:"";
+  position:absolute;
+  inset:-28% -12%;
+  background:radial-gradient(ellipse at center,rgba(255,176,224,.24),rgba(255,74,172,.09) 52%,transparent 74%);
+  mix-blend-mode:screen;
+  filter:blur(.12em);
+  opacity:0;
+  pointer-events:none;
+}
+/* Neón eléctrico: encendido con chisporroteo y, después, variaciones suaves, dos parpadeos y una breve caída a oscuras.
+   El halo (g3) y el ambiente van con ligero retardo para que el resplandor acompañe a la luz sin saturar. */
+#s1.on .w1 .xn::before,#s1.on .w1 .xn::after{animation:xnIgH 2.6s forwards,xnLvH 12s 2.6s infinite}
+#s1.on .w1 .xn .g3{animation:xnIgH 2.6s forwards,xnLvH 12s 2.6s infinite}
+#s1.on .w1 .xn .g2,#s1.on .w1 .xn .c{animation:xnIgC 2.4s forwards,xnLvC 12s 2.4s infinite}
+@keyframes xnIgC{0%,8%{opacity:.04}10%{opacity:.6}13%{opacity:.08}18%{opacity:.8}22%{opacity:.3}27%{opacity:.95}31%{opacity:.82}38%,100%{opacity:1}}
+@keyframes xnIgH{0%,12%{opacity:.03}22%{opacity:.25}32%{opacity:.5}45%{opacity:.8}60%,100%{opacity:1}}
+@keyframes xnLvC{
+  0%{opacity:1}8%{opacity:.97}16%{opacity:1}24%{opacity:.98}
+  30%{opacity:1}30.4%{opacity:.5}30.8%{opacity:1}31.4%{opacity:.72}32%{opacity:1}
+  40%{opacity:.97}48%{opacity:1}
+  56%{opacity:1}56.6%{opacity:.6}57.2%{opacity:.18}58.4%{opacity:.35}59.6%{opacity:.07}61%{opacity:.05}
+  62%{opacity:.55}62.8%{opacity:.2}63.8%{opacity:.8}64.6%{opacity:.4}66%{opacity:.95}68%{opacity:1}
+  76%{opacity:.97}84%{opacity:1}88%{opacity:1}88.3%{opacity:.62}88.7%{opacity:1}94%{opacity:.98}100%{opacity:1}
+}
+@keyframes xnLvH{
+  0%{opacity:1}16%{opacity:.95}30%{opacity:1}30.5%{opacity:.8}32%{opacity:1}48%{opacity:.94}56%{opacity:1}
+  57.5%{opacity:.55}60%{opacity:.25}61.5%{opacity:.2}63%{opacity:.6}66%{opacity:.9}70%{opacity:1}
+  84%{opacity:.95}88%{opacity:1}88.5%{opacity:.85}89.5%{opacity:1}100%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  #s1.on .w1 .xn::before,#s1.on .w1 .xn::after,#s1.on .w1 .xn .L:not(.u){animation:none!important;opacity:1}
+}
+.intro-btn{
+  position:relative;
+  overflow:hidden;
+  margin-top:2px;
+  padding:13px 32px;
+  border-radius:999px;
+  border:1px solid rgba(255,224,148,.58);
+  background:linear-gradient(105deg,rgba(255,148,82,.94) 0%,rgba(255,94,168,.95) 52%,rgba(139,85,200,.95) 100%);
+  color:#fff;
+  font:800 clamp(12px,2vmin,14px)/1 Inter,sans-serif;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:calc(15.45em + 90px); /* conserva el ancho original */
+  gap:10px;
+  cursor:pointer;
+  box-shadow:0 12px 32px -6px rgba(255,94,168,.62),0 0 0 1px rgba(255,255,255,.2) inset;
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity 1s .9s ease,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .3s ease;
+}
+#s1.on .intro-btn{opacity:1;transform:none}
+/* palmeras SVG originales del proyecto, integradas en el interior del botón (mismo lavanda #ac8cd0 de las palmeras de la página,
+   fundidas con "multiply" para que queden un tono más profundo que el degradado, igual que en el fondo) */
+.intro-btn{isolation:isolate}
+.intro-btn>span:not(.bp),.intro-btn>i{position:relative;z-index:2}
+.intro-btn::before{z-index:3}
+.intro-btn .bp{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:5.2em;
+  z-index:1;
+  pointer-events:none;
+}
+.intro-btn .bp-l{left:0}
+.intro-btn .bp-r{right:0}
+/* cada SVG vive en una caja con object-fit:contain: se ve completo (tronco y copa), sin deformarse y sin tocar los bordes redondeados */
+.intro-btn .bp img{
+  position:absolute;
+  bottom:.4em;
+  display:block;
+  object-fit:contain;
+  object-position:50% 100%;
+  filter:url(#palmTint) brightness(.72);
+  mix-blend-mode:multiply;
+}
+.intro-btn .bp-l .pf{left:2.4em;width:2.1em;height:2.4em;opacity:.74}
+.intro-btn .bp-l .pb{left:1.1em;width:1.6em;height:1.75em;opacity:.48}
+.intro-btn .bp-r .pf{right:2.4em;width:2.1em;height:2.4em;opacity:.71}
+.intro-btn .bp-r .pb{right:1.1em;width:1.6em;height:1.75em;opacity:.45}
+.intro-btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.35) 50%,transparent 72%);
+  transform:translateX(-120%);
+  transition:transform .7s ease;
+}
+.intro-btn:hover{
+  transform:translateY(-2px) scale(1.03);
+  border-color:#fff3c4;
+  box-shadow:0 16px 38px -4px rgba(255,94,168,.78),0 0 26px rgba(255,214,112,.4),0 0 0 1px rgba(255,255,255,.38) inset;
+}
+.intro-btn:hover::before{transform:translateX(120%)}
+.intro-btn:active{transform:translateY(0) scale(.97)}
+.intro-btn i{font-size:16px;transition:transform .25s ease}
+.intro-btn:hover i{transform:translateX(4px)}
+.intro-sub{
+  font:600 10px Inter,sans-serif;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+  opacity:0;
+  transition:opacity 1s 1.1s ease;
+}
+#s1.on .intro-sub{opacity:1}
+
+.vc{
+  font-family:'Bebas Neue',Impact,sans-serif;
+  font-weight:400;
+  letter-spacing:.045em;
+}
+.zs{
+  font-family:Inter,sans-serif;
+  font-weight:700;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+}
+.grad{
+  background:linear-gradient(100deg,#ffe08a,var(--org) 28%,var(--pink) 58%,#9b6bff 85%,#6aa0ff);
+  background-size:260% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:flow 7s ease-in-out infinite alternate;
+}
+@keyframes flow{to{background-position:100% 50%}}
+
+/* ===== ANIMACIONES DE BACKGROUNDS (sin cortes ni inicio en negro) ===== */
+@keyframes bgFade{
+  0%{opacity:0}
+  8%{opacity:1}
+  33%{opacity:1}
+  41%{opacity:0}
+  100%{opacity:0}
+}
+@keyframes kb{
+  from{transform:scale(1) translate(0,0)}
+  to{transform:scale(1.09) translate(-1.2%,.8%)}
+}
+
+/* ===== FONDO AMBIENTAL GLOBAL (Atardecer tropical de Leonida) ===== */
+.stage{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  background:linear-gradient(180deg,#1a1647 0%,#2b1652 34%,#3a1b54 62%,#160b32 100%);
+}
+.stage .sky{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(59,180,229,.32) 0%,transparent 52%),
+    radial-gradient(ellipse at 82% 20%,rgba(255,94,168,.26) 0%,transparent 54%),
+    radial-gradient(ellipse at var(--sunx) 62%,rgba(255,148,82,.26) 0%,rgba(255,214,112,.12) 34%,transparent 65%),
+    linear-gradient(180deg,var(--s1) 0%,var(--s2) 48%,var(--s3) 100%);
+  opacity:.42;
+}
+.stage .sky2{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at var(--sunx) 16%,rgba(255,148,82,.22),transparent 58%),
+    linear-gradient(180deg,rgba(20,11,48,.42) 0%,rgba(26,13,54,.72) 48%,rgba(20,11,48,.94) 100%);
+}
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  opacity:.12;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.svgvi{
+  height:30px;
+  width:auto;
+  display:block;
+  filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.45));
+}
+.svgvi.foot{height:20px;margin:16px auto 0;opacity:.62}
+
+/* ===== ENTORNO CONTINUO: un solo cielo desde el hero hasta el footer ===== */
+.world{
+  position:relative;
+  z-index:10;
+  overflow:clip;
+  isolation:isolate;
+  background:
+    /* conserva el cielo que cambia con el reloj de Leonida */
+    radial-gradient(ellipse 70% 640px at var(--sunx) 48%,color-mix(in srgb,var(--s3) 24%,transparent),transparent 100%),
+    radial-gradient(ellipse 80% 720px at 0% 26%,color-mix(in srgb,var(--s1) 16%,transparent),transparent 100%),
+    linear-gradient(180deg,
+      #2d5ca8 0,
+      #8b55c8 280px,
+      #a4528f 620px,
+      #70377a 1000px,
+      #4c2566 40%,
+      #6d3274 64%,
+      #a84f7a calc(100% - 640px),
+      #d0706e calc(100% - 440px),
+      #c67988 calc(100% - 300px),
+      #b26a82 calc(100% - 180px),
+      #9d5a7c calc(100% - 80px),
+      #8f5076 100%);
+}
+.main-wrap{position:relative;width:100%}
+
+/* ===== PALMERAS SVG (una sola capa para toda la página) ===== */
+.palms-layer{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+  user-select:none;
+  /* cada palmera es el propio fondo, un tono más profundo */
+  mix-blend-mode:multiply;
+  /* ocultas arriba; aparecen al bajar */
+  opacity:calc(var(--palm-in,0) * var(--palm-max,1));
+  transition:opacity .45s ease-out;
+}
+.palm-item{
+  --palm-w:clamp(170px,23vw,350px);
+  position:absolute;
+  width:var(--palm-w);
+  height:auto;
+  display:block;
+  transform-origin:50% 100%;
+  /* un único color para todas (lavanda #ac8cd0) */
+  filter:url(#palmTint);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.6) 68%,rgba(0,0,0,.18) 86%,transparent 98%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 46%,rgba(0,0,0,.6) 68%,rgba(0,0,0,.18) 86%,transparent 98%);
+  animation:palmSway 9s ease-in-out infinite alternate;
+  will-change:rotate;
+}
+.palm-item.flip{scale:-1 1}
+@keyframes palmSway{from{rotate:-1.3deg}to{rotate:1.3deg}}
+@media(max-width:960px){
+  .palm-item{--palm-w:clamp(120px,32vw,220px)}
+  .palms-layer{--palm-max:.75}
+}
+
+/* ===== GAVIOTAS SVG (bandada de tres, como en la referencia) ===== */
+.flock{
+  position:absolute;
+  z-index:2;
+  width:clamp(84px,10vw,140px);
+  aspect-ratio:140/96;
+  pointer-events:none;
+  color:#5a2c82;
+  animation:glide 16s ease-in-out infinite alternate;
+}
+.flock.f1{top:clamp(130px,20vh,210px);right:13%}
+.flock.f2{bottom:clamp(500px,76vh,660px);left:14%;animation-delay:-7s}
+.flock svg{position:absolute;overflow:visible;height:auto}
+.flock svg:nth-child(1){width:34%;left:0;top:6%;rotate:-9deg;--d:-.2s}
+.flock svg:nth-child(2){width:29%;left:42%;top:30%;rotate:6deg;--d:-.9s;opacity:.88}
+.flock svg:nth-child(3){width:46%;left:52%;top:64%;rotate:-5deg;--d:-1.5s}
+.flock .wl-w,.flock .wr-w{transform-origin:30px 16px;animation:flapL 2.2s var(--d) ease-in-out infinite}
+.flock .wr-w{animation-name:flapR}
+@keyframes flapL{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(13deg)}}
+@keyframes flapR{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-13deg)}}
+@keyframes glide{from{translate:-3vw 12px}to{translate:3vw -14px}}
+@media(max-width:700px){
+  .flock{width:70px}
+  .flock.f1{right:6%;top:150px}
+  .flock.f2{left:7%;bottom:clamp(470px,68vh,560px)}
+}
+
+/* ===== NEÓN (Luck y títulos de capítulo) ===== */
+.nt{
+  position:relative;
+  display:inline-block;
+  line-height:1.05;
+  white-space:nowrap;
+  font-family:'Yellowtail','Brush Script MT',cursive;
+  letter-spacing:0;
+  padding:.06em .1em;
+}
+.nt .L{display:block}
+.nt .L:not(:first-child){position:absolute;left:.1em;top:.06em}
+.nt .L i{font-style:normal}
+.nt .u{color:#6a3a66;-webkit-text-stroke:.012em #8c4f86}
+.nt .g3{color:rgba(255,61,154,.5);filter:blur(.32em);z-index:1}
+.nt .g2{color:rgba(255,72,168,.95);filter:blur(.07em);z-index:2}
+.nt .c{color:#fff;-webkit-text-stroke:.014em #ffd3ee;text-shadow:0 0 .03em rgba(255,255,255,.9);z-index:3}
+.nt::before{
+  content:"";
+  position:absolute;
+  inset:-40% -22%;
+  background:radial-gradient(ellipse at center,rgba(255,61,154,.26),rgba(255,61,154,.08) 46%,transparent 70%);
+  opacity:0;
+  pointer-events:none;
+}
+.nt .L:not(.u){opacity:.04}
+.scr.on .nt::before,.rv.in .nt::before{animation:ignite 3s forwards}
+.scr.on .nt .L:not(.u),.rv.in .nt .L:not(.u){animation:ignite 3s forwards}
+.scr.on .nt .g3,.rv.in .nt .g3{animation:ignite 3s forwards,hum 6s 3.2s infinite}
+.nt .fk{animation:lfl 11s 4.2s infinite}
+@keyframes ignite{0%,9%{opacity:.04}10%{opacity:.6}11%,19%{opacity:.08}20%{opacity:.85}22%{opacity:.25}26%{opacity:1}29%{opacity:.82}34%,100%{opacity:1}}
+@keyframes hum{0%,100%{opacity:1}50%{opacity:.86}}
+@keyframes lfl{0%,90%,100%{opacity:1}91%{opacity:.4}92%{opacity:1}93.5%{opacity:.5}95%{opacity:1}}
+@keyframes nfl{0%,92%,100%{opacity:1}93%{opacity:.6}94%{opacity:1}96%{opacity:.75}97%{opacity:1}}
+
+.neon{position:relative;display:inline-block;line-height:0;max-width:100%;isolation:isolate}
+/* ===== Letrero de neón (WEBP) =====
+   Capas: .no = tubo apagado (la propia imagen, oscurecida) · .nc = tubo encendido (imagen original) ·
+   .nm = luz cercana · .nh = difusión amplia (ambas son la misma imagen desenfocada: la luz toma el color real de cada trazo).
+   Solo se anima la opacidad de cada capa, la imagen no se altera. */
+.neon img{
+  position:relative;
+  z-index:3;
+  width:auto;
+  height:auto;
+  max-height:var(--nh,60px);
+  max-width:100%;
+  display:block;
+  /* tubo encendido: núcleo más caliente y un pequeño halo pegado al trazo que sigue la silueta real de la imagen */
+  filter:brightness(1.22) saturate(1.12) contrast(1.04) drop-shadow(0 0 1px rgba(255,255,255,.85)) drop-shadow(0 0 3px rgba(255,170,222,.7));
+  opacity:.05;
+}
+.neon img.no{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:contain;
+  z-index:0;
+  filter:brightness(.4) saturate(.4) contrast(.92);
+  opacity:.88;
+  pointer-events:none;
+}
+.neon .nh,.neon .nm{position:absolute;inset:0;opacity:.03;pointer-events:none}
+.neon .nh b,.neon .nm b{
+  position:absolute;
+  inset:0;
+  background:var(--m) center/contain no-repeat;
+}
+.neon .nh{z-index:1;filter:blur(11px) saturate(1.8) brightness(1.4)}
+.neon .nm{z-index:2;filter:blur(4px) saturate(1.65) brightness(1.4)}
+/* difusión amplia y suave (bloom) tomando el color real de cada trazo */
+.neon .nh b::after{
+  content:"";
+  position:absolute;
+  inset:-8%;
+  background:var(--m) center/contain no-repeat;
+  filter:blur(34px) saturate(2) brightness(1.3);
+  opacity:.75;
+}
+.neon::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-70% -22%;
+  background:radial-gradient(ellipse at center,rgba(255,80,170,.26),rgba(255,80,170,.1) 42%,rgba(255,80,170,.03) 64%,transparent 80%);
+  opacity:0;
+  pointer-events:none;
+}
+/* Ciclo de 15 s: enciende con chisporroteo → luce con ligeras variaciones y 2 parpadeos → se apaga con titubeos →
+   breve pausa apagado → vuelve a encender. La luz exterior sube y baja con cada fase (el halo con algo de retardo). */
+.scr.on .neon::before,.rv.in .neon::before{animation:neonAmb 15s linear infinite both}
+.scr.on .neon .nm,.rv.in .neon .nm{animation:neonMid 15s linear infinite both}
+.scr.on .neon .nh,.rv.in .neon .nh{animation:neonHalo 15s linear infinite both}
+.scr.on .neon img.nc,.rv.in .neon img.nc{animation:neonCore 15s linear infinite both}
+.scr.on .neon img.no,.rv.in .neon img.no{animation:neonOff 15s linear infinite both}
+@keyframes neonCore{
+  0%{opacity:0.05} 2%{opacity:0.05} 2.6%{opacity:0.55} 3.1%{opacity:0.08} 3.9%{opacity:0.72} 4.4%{opacity:0.15}
+  5.5%{opacity:0.82} 6.1%{opacity:0.4} 7.5%{opacity:0.92} 8.2%{opacity:0.7} 9.6%{opacity:0.98} 11%{opacity:1.0}
+  14%{opacity:0.98} 17%{opacity:1.0} 21%{opacity:0.99} 26%{opacity:1.0} 30%{opacity:0.98} 34%{opacity:1.0}
+  38%{opacity:1.0} 38.4%{opacity:0.55} 38.9%{opacity:1.0} 39.5%{opacity:0.82} 40%{opacity:1.0} 44%{opacity:0.98}
+  49%{opacity:1.0} 53%{opacity:0.97} 57%{opacity:1.0} 59%{opacity:1.0} 59.3%{opacity:0.66} 59.7%{opacity:1.0}
+  64%{opacity:1.0} 66%{opacity:0.93} 68%{opacity:0.97} 68.8%{opacity:0.6} 69.5%{opacity:0.92} 72%{opacity:0.7}
+  74%{opacity:0.82} 74.6%{opacity:0.34} 75.4%{opacity:0.55} 78%{opacity:0.25} 81%{opacity:0.12} 84%{opacity:0.07}
+  86%{opacity:0.05} 100%{opacity:0.05}
+}
+@keyframes neonOff{
+  0%{opacity:0.87} 2%{opacity:0.87} 2.6%{opacity:0.41} 3.1%{opacity:0.85} 3.9%{opacity:0.26} 4.4%{opacity:0.78}
+  5.5%{opacity:0.17} 6.1%{opacity:0.55} 7.5%{opacity:0.07} 8.2%{opacity:0.28} 9.6%{opacity:0.02} 11%{opacity:0.0}
+  14%{opacity:0.02} 17%{opacity:0.0} 21%{opacity:0.01} 26%{opacity:0.0} 30%{opacity:0.02} 34%{opacity:0.0}
+  38%{opacity:0.0} 38.4%{opacity:0.41} 38.9%{opacity:0.0} 39.5%{opacity:0.17} 40%{opacity:0.0} 44%{opacity:0.02}
+  49%{opacity:0.0} 53%{opacity:0.03} 57%{opacity:0.0} 59%{opacity:0.0} 59.3%{opacity:0.31} 59.7%{opacity:0.0}
+  64%{opacity:0.0} 66%{opacity:0.06} 68%{opacity:0.03} 68.8%{opacity:0.37} 69.5%{opacity:0.07} 72%{opacity:0.28}
+  74%{opacity:0.17} 74.6%{opacity:0.61} 75.4%{opacity:0.41} 78%{opacity:0.69} 81%{opacity:0.81} 84%{opacity:0.86}
+  86%{opacity:0.87} 100%{opacity:0.87}
+}
+@keyframes neonMid{
+  0%{opacity:0.03} 2.5%{opacity:0.03} 4%{opacity:0.3} 5%{opacity:0.13} 6.5%{opacity:0.47} 8%{opacity:0.51}
+  9.5%{opacity:0.72} 12%{opacity:0.85} 17%{opacity:0.82} 21%{opacity:0.85} 27%{opacity:0.83} 32%{opacity:0.85}
+  38%{opacity:0.85} 38.6%{opacity:0.59} 39.4%{opacity:0.85} 46%{opacity:0.82} 52%{opacity:0.85} 57%{opacity:0.82}
+  59%{opacity:0.85} 59.5%{opacity:0.66} 60%{opacity:0.85} 66%{opacity:0.85} 69%{opacity:0.72} 70%{opacity:0.59}
+  73%{opacity:0.51} 75%{opacity:0.34} 78%{opacity:0.26} 82%{opacity:0.12} 87%{opacity:0.03} 100%{opacity:0.03}
+}
+@keyframes neonHalo{
+  0%{opacity:0.02} 3%{opacity:0.02} 6%{opacity:0.11} 9%{opacity:0.25} 12%{opacity:0.44} 15%{opacity:0.55}
+  20%{opacity:0.51} 25%{opacity:0.55} 31%{opacity:0.52} 38%{opacity:0.55} 38.6%{opacity:0.45} 39.6%{opacity:0.55}
+  45%{opacity:0.51} 51%{opacity:0.55} 57%{opacity:0.52} 59%{opacity:0.55} 59.6%{opacity:0.46} 60.2%{opacity:0.55}
+  66%{opacity:0.53} 70%{opacity:0.44} 74%{opacity:0.3} 78%{opacity:0.21} 83%{opacity:0.11} 89%{opacity:0.03}
+  93%{opacity:0.02} 100%{opacity:0.02}
+}
+@keyframes neonAmb{
+  0%{opacity:0.0} 3%{opacity:0.0} 7%{opacity:0.23} 11%{opacity:0.54} 15%{opacity:0.9} 22%{opacity:0.83}
+  30%{opacity:0.9} 38%{opacity:0.9} 38.6%{opacity:0.74} 39.6%{opacity:0.9} 47%{opacity:0.83} 55%{opacity:0.9}
+  59.6%{opacity:0.77} 60.2%{opacity:0.9} 66%{opacity:0.87} 71%{opacity:0.68} 77%{opacity:0.36} 84%{opacity:0.13}
+  91%{opacity:0.0} 100%{opacity:0.0}
+}
+@media(prefers-reduced-motion:reduce){
+  .scr.on .neon::before,.rv.in .neon::before,.scr.on .neon .nm,.rv.in .neon .nm,.scr.on .neon .nh,.rv.in .neon .nh,.scr.on .neon img.nc,.rv.in .neon img.nc{animation:none!important;opacity:1}
+  .scr.on .neon img.no,.rv.in .neon img.no{animation:none!important;opacity:0}
+}
+
+
+/* ===== HUD (REDISEÑO ESTÉTICA GTA VI / LEONIDA) ===== */
+.hud{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:74px;
+  z-index:60;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 18px 8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,10,44,.78) 0%,rgba(28,14,56,.26) 68%,transparent 100%);
+  opacity:0;
+  transform:translateY(-20px);
+  transition:.9s;
+}
+.hud.on{opacity:1;transform:none}
+/* HUD 70px más abajo; el degradado superior se queda en su sitio */
+.hud .bars,.hud .money{position:relative;top:70px}
+/* en móvil el logo baja para que el HUD no lo tape (solo ≤640px; escritorio no se toca) */
+@media(max-width:640px){
+  #hero.hero-stage{padding-top:calc(env(safe-area-inset-top,0px) + 176px)}
+  /* velo oscuro muy sutil detrás del HUD que se desvanece antes de llegar al logo (sin tarjeta ni borde) */
+  .hud::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    height:calc(env(safe-area-inset-top,0px) + 168px);
+    z-index:-1;
+    pointer-events:none;
+    background:linear-gradient(180deg,
+      rgba(22,11,48,0) 0,
+      rgba(26,13,54,.2) 22%,
+      rgba(30,14,60,.34) 46%,
+      rgba(32,15,62,.3) 64%,
+      rgba(36,17,66,.16) 82%,
+      rgba(36,17,66,.05) 94%,
+      transparent 100%);
+  }
+}
+.bars{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  width:clamp(158px,42vw,236px);
+  padding:0;
+  border-radius:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.bars .stat-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  line-height:1;
+}
+.bars .stat-ico{
+  width:clamp(22px,5.2vw,26px);
+  height:clamp(22px,5.2vw,26px);
+  flex-shrink:0;
+  border-radius:50%;
+  background:rgba(44,41,46,.78);
+  box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06);
+  display:grid;
+  place-items:center;
+}
+.bars .stat-ico img{
+  width:58%;
+  height:58%;
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+}
+.bars .stat-row.stat-hp .stat-ico img{filter:url(#statTintHp)}
+.bars .stat-row.stat-st .stat-ico img{filter:url(#statTintSt)}
+.bars .stat-row.stat-vi .stat-ico img{filter:url(#statTintVi)}
+.bars .stat-track{
+  position:relative;
+  height:clamp(10px,2.4vw,12.5px);
+  display:block;
+  border-radius:1px;
+  overflow:hidden;
+  background:rgba(20,18,26,.46);
+  box-shadow:0 1px 4px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.35);
+}
+.bars .stat-row.stat-hp .stat-track{width:100%}
+.bars .stat-row.stat-st .stat-track{width:73%}
+.bars .stat-row.stat-vi .stat-track{width:62%}
+.bars .stat-row.stat-hp .stat-track::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:30%;
+  width:2px;
+  background:#f4eef2;
+  box-shadow:-1px 0 0 rgba(20,14,24,.75),1px 0 0 rgba(20,14,24,.75);
+  z-index:2;
+  pointer-events:none;
+}
+.bars .stat-track i{
+  display:block;
+  height:100%;
+  border-radius:0;
+  box-shadow:none;
+  transition:width 1.6s cubic-bezier(.4,0,.2,1);
+  will-change:width;
+}
+#b1{background:#ef8eaa}
+#b2{background:#66d8bf}
+#b3{background:#9b7cf0}
+.money{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:6px;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.money-row{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  line-height:1;
+}
+.money-val{
+  font-family:'Russo One','Inter',system-ui,sans-serif;
+  font-weight:400;
+  font-size:clamp(18px,4.4vw,27px);
+  line-height:1;
+  letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+  color:#ffffff;
+  -webkit-text-stroke:3.2px #0a0714;
+  paint-order:stroke fill;
+  text-shadow:0 2px 5px rgba(0,0,0,.82);
+  white-space:nowrap;
+}
+.money-ring{
+  position:relative;
+  width:clamp(31px,6.8vw,40px);
+  height:clamp(31px,6.8vw,40px);
+  flex-shrink:0;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#22173a 0%,#140e24 72%,#0d0819 100%);
+  box-shadow:0 3px 10px rgba(0,0,0,.62),inset 0 0 6px rgba(0,0,0,.55);
+  display:grid;
+  place-items:center;
+}
+.money-ring svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+  overflow:visible;
+}
+.money-ring circle{
+  fill:none;
+  stroke-width:3.4;
+}
+.money-ring .ring-track{
+  stroke:rgba(148,86,224,.28);
+}
+.money-ring .ring-prog{
+  stroke-linecap:round;
+  stroke-dasharray:106.814;
+  stroke-dashoffset:106.814;
+}
+.money-row.bank .ring-track{stroke:rgba(144,82,224,.30)}
+.money-row.bank .ring-prog{
+  stroke:#b56cff;
+  filter:drop-shadow(0 0 3.5px rgba(181,108,255,.72));
+}
+.money-row.cash .ring-track{stroke:rgba(82,228,120,.16)}
+.money-row.cash .ring-prog{
+  stroke:#5ee87a;
+  filter:drop-shadow(0 0 3.5px rgba(94,232,122,.65));
+}
+.money-ring .ring-ico{
+  position:relative;
+  z-index:1;
+  width:56%;
+  height:56%;
+  object-fit:contain;
+  display:block;
+  pointer-events:none;
+}
+.money-row.bank .ring-ico{
+  width:68%;
+  height:68%;
+  object-position:center center;
+  transform:translate(10%,-2%);
+  filter:drop-shadow(0 0 4px rgba(181,108,255,.55));
+}
+.money-row.cash .ring-ico{filter:drop-shadow(0 0 4px rgba(94,232,122,.5))}
+
+/* =========================================================================
+   SECCIÓN INICIAL RECONSTRUIDA – XATSPACE + RENDER 4 PROTAGONISTA
+   ========================================================================= */
+.hero-stage{
+  position:relative;
+  width:100%;
+  min-height:clamp(660px,96vh,920px);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:calc(env(safe-area-inset-top,0px) + 78px);
+  padding-bottom:28px;
+}
+
+/* Backgrounds integrados en la composición inicial */
+.hero-bgs,.hero-grad-top{
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.34) 84%,rgba(0,0,0,.1) 94%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.34) 84%,rgba(0,0,0,.1) 94%,transparent 100%);
+}
+.hero-bgs{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  background:linear-gradient(180deg,#2d5ca8 0%,#8b55c8 36%,#ff6fa1 68%,#ff9452 100%);
+}
+.hero-bgs i{
+  position:absolute;
+  inset:-4%;
+  background-size:cover;
+  background-position:center 38%;
+  opacity:0;
+  animation:bgFade 24s infinite,kb 24s infinite alternate ease-in-out;
+}
+.hero-bgs i:nth-child(1){animation-delay:-2s,0s}
+.hero-bgs i:nth-child(2){animation-delay:6s,-6s}
+.hero-bgs i:nth-child(3){animation-delay:14s,-12s}
+
+/* Gradiente atmosférico tropical Leonida (azul cielo -> violeta -> rosa -> coral/naranja -> fondo) */
+.hero-grad-top{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(255,214,112,.26) 0%,rgba(255,126,121,.16) 36%,rgba(139,85,200,.24) 68%,rgba(20,11,48,.52) 100%),
+    linear-gradient(180deg,
+      rgba(59,180,229,.26) 0%,
+      rgba(139,85,200,.2) 26%,
+      rgba(255,94,168,.16) 52%,
+      rgba(255,148,82,.2) 74%,
+      rgba(112,55,122,.2) 100%);
+}
+
+/* Barra superior dentro de la composición inicial: espacio exclusivo para logoluck.svg + GTA VI blanco */
+.hero-top{
+  position:relative;
+  z-index:5;
+  width:100%;
+  max-width:1120px;
+  padding:4px 20px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.lk{position:relative;display:block}
+/* reflejo que recorre el interior, recortado con la forma del propio logo */
+.lk::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,244,220,.2) 46%,rgba(255,255,255,.55) 50%,rgba(255,214,240,.18) 55%,transparent 63%) 130% 0/260% 100% no-repeat;
+  -webkit-mask:url(https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/logoluck.svg) center/contain no-repeat;
+  mask:url(https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/logoluck.svg) center/contain no-repeat;
+  mix-blend-mode:screen;
+  animation:lkGlint 6.5s ease-in-out infinite;
+}
+@keyframes lkGlint{0%,35%{background-position:130% 0}75%,100%{background-position:-30% 0}}
+.hero-logo{
+  width:clamp(138px,24vw,230px);
+  margin:0 auto;
+}
+.hero-logo-img{
+  width:100%;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 8px 22px rgba(18,6,42,.58));
+}
+/* Contenedor principal de renders (RENDER 4 protagonista con escala generosa y sin solapes) */
+.hero-render-wrap{
+  position:relative;
+  z-index:3;
+  width:100%;
+  flex:1 1 auto;
+  min-height:clamp(340px,54vh,560px);
+  margin-top:4px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  pointer-events:none;
+  perspective:950px;
+}
+.hero-render-wrap::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:8%;
+  width:min(92vw,740px);
+  height:76%;
+  transform:translateX(-50%);
+  background:radial-gradient(ellipse at 50% 54%,rgba(255,214,112,.34) 0%,rgba(255,94,168,.2) 45%,transparent 74%);
+  pointer-events:none;
+}
+.hero-render-wrap .rs{
+  position:relative;
+  width:100%;
+  height:clamp(372px,61vh,636px);
+  max-width:1040px;
+  transition:transform .3s ease-out;
+  will-change:transform,opacity;
+}
+.hero-render-wrap .rs img{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:auto;
+  height:auto;
+  max-width:min(97vw,830px);
+  max-height:100%;
+  object-fit:contain;
+  object-position:50% 100%;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(-50%) translateY(12px) scale(.985);
+  transition:opacity .75s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility .75s ease;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.92) 65%,rgba(0,0,0,.74) 74%,rgba(0,0,0,.48) 82%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.06) 96%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 56%,rgba(0,0,0,.92) 65%,rgba(0,0,0,.74) 74%,rgba(0,0,0,.48) 82%,rgba(0,0,0,.22) 90%,rgba(0,0,0,.06) 96%,transparent 100%);
+  filter:drop-shadow(0 20px 34px rgba(20,10,48,.48));
+}
+.hero-render-wrap .rs img.on{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(0) scale(1);
+}
+
+/* Gradiente inferior cinematográfico sobre la base del render para unir con el resto de la interfaz */
+.hero-grad-bot{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:40%;
+  z-index:3;
+  pointer-events:none;
+  background:none;
+}
+
+/* Bloque inferior de bienvenida + selector de renders */
+.hero-footer{
+  position:relative;
+  z-index:5;
+  width:100%;
+  max-width:720px;
+  padding:0 16px;
+  margin-top:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
+}
+.hero-welcome{
+  text-align:center;
+  pointer-events:none;
+}
+.hero-welcome .eyebrow{
+  display:block;
+  font:800 clamp(9.5px,1.2vw,11px)/1.2 Inter,sans-serif;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:#fff3c4;
+  text-shadow:0 2px 14px rgba(18,10,48,.9);
+  padding-left:.42em;
+  margin-bottom:2px;
+}
+.hero-welcome h1{
+  font-size:clamp(44px,11vw,82px);
+  line-height:.94;
+  letter-spacing:.06em;
+  filter:drop-shadow(0 6px 22px rgba(18,8,44,.82));
+}
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+.dots button{
+  width:28px;
+  height:5px;
+  border:0;
+  border-radius:999px;
+  background:rgba(255,255,255,.32);
+  cursor:pointer;
+  transition:background .25s,transform .2s,width .25s,box-shadow .25s;
+}
+.dots button:hover{background:rgba(255,214,112,.7)}
+.dots button.on{
+  width:44px;
+  background:linear-gradient(90deg,var(--gold),var(--coral),var(--pink));
+  box-shadow:0 0 12px rgba(255,94,168,.65);
+}
+
+/* ===== CONTENIDO PRINCIPAL (debajo de la sección inicial) ===== */
+main{
+  position:relative;
+  z-index:10;
+  max-width:740px;
+  margin:0 auto;
+  padding:18px 16px 56px;
+  container-type:inline-size;
+}
+.glass{
+  background:
+    linear-gradient(145deg,rgba(255,214,112,.08) 0%,rgba(255,94,168,.06) 45%,rgba(59,180,229,.05) 100%),
+    rgba(26,13,56,.62);
+  border:1px solid rgba(255,214,158,.18);
+  border-radius:20px;
+  box-shadow:
+    0 18px 40px -16px rgba(6,2,20,.78),
+    0 2px 8px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,240,210,.24),
+    inset 0 -1px 0 rgba(0,0,0,.32);
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  position:relative;
+}
+.glass::before{
+  content:"";
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:-1px;
+  height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gold),var(--pink),var(--sky-cyan),transparent);
+  opacity:.72;
+  pointer-events:none;
+}
+.rv{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .85s,transform .85s cubic-bezier(.2,.8,.2,1);
+}
+.rv.in{opacity:1;transform:none}
+
+/* Perfil */
+.prof{display:flex;align-items:center;gap:10px;padding:10px 24px 10px 12px;width:fit-content;max-width:100%;margin:0 auto}
+.av{
+  position:relative;
+  width:86px;
+  height:86px;
+  flex-shrink:0;
+  border-radius:50%;
+  padding:3px;
+  background:conic-gradient(var(--gold),var(--pink),var(--vio),var(--blue),var(--gold));
+  animation:sp 6s linear infinite;
+}
+.av img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:50% 8%;
+  background:#2a1760;
+  animation:sp 6s linear infinite reverse;
+}
+.prof h1{display:flex;align-items:baseline;gap:10px;line-height:1}
+.prof h1 small{font:700 12px Inter;opacity:.9;margin:0}
+/* bandera de España centrada justo encima de «(2002)»: posicionada en absoluto, así no desplaza ningún otro elemento */
+.prof h1 small{position:relative}
+.prof .yr-flag{
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  margin-bottom:4px;
+  width:22px;
+  height:auto;
+  transform:translateX(-50%);
+  border-radius:3px;
+  box-shadow:0 1px 4px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.18);
+  pointer-events:none;
+}
+.prof .nt{font-size:58px!important}
+@media(max-width:360px){
+  .prof{padding-right:14px;gap:8px}
+  .prof .av{width:72px;height:72px}
+  .prof .nt{font-size:48px!important}
+  .prof h1{gap:6px}
+}
+.on-l{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:4px;
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.68);
+  transition:color .45s ease;
+}
+.on-l i{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#9aa0ad;
+  box-shadow:0 0 6px rgba(154,160,173,.45),inset 0 0 2px rgba(255,255,255,.35);
+  transition:background-color .45s ease,box-shadow .45s ease;
+}
+.on-l.is-online{color:#bffff6}
+.on-l.is-online i{
+  background:#2dff9a;
+  box-shadow:0 0 8px rgba(45,255,154,.68),inset 0 0 2px rgba(255,255,255,.55);
+}
+.on-l.is-offline{color:#ffd0d8}
+.on-l.is-offline i{
+  background:#ff4b66;
+  box-shadow:0 0 8px rgba(255,75,102,.68),inset 0 0 2px rgba(255,255,255,.45);
+}
+.on-l.is-unknown{color:rgba(255,255,255,.68)}
+.on-l.is-unknown i{
+  background:#9aa0ad;
+  box-shadow:0 0 6px rgba(154,160,173,.45),inset 0 0 2px rgba(255,255,255,.35);
+}
+
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* YouTube */
+.yt{margin-top:22px;padding:14px}
+.yt .hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+.yt h2,.mapw h2{font-size:36px;line-height:1;color:#fff3c4;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.yt small{color:#ff8fc2;font-size:9px}
+.yt .fr{
+  position:relative;
+  aspect-ratio:16/9;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  background:#06020f;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 10px 26px -12px #000;
+}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+/* Reloj */
+.clock{margin-top:22px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.clock small{font-size:9.5px;letter-spacing:.04em;opacity:.85;font-weight:600;display:block}
+.clock{gap:6px 12px;flex-wrap:wrap}
+.clock small{text-transform:capitalize}
+.clock .hm{font-size:clamp(30px,9cqw,46px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Marquee */
+.mq{
+  margin:24px 0 0;
+  overflow:hidden;
+  background:linear-gradient(90deg,var(--org),var(--pink),var(--vio));
+  padding:8px 0;
+  transform:rotate(-1deg);
+  white-space:nowrap;
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.42);
+}
+.mq div{display:inline-block;animation:mq 30s linear infinite;font-size:19px;letter-spacing:.1em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Capítulo Neón */
+.chap{margin-top:26px;text-align:center}
+
+/* ===== GALERÍA 3D GIRATORIA — LEONIDA ===== */
+.gal3d{
+  margin-top:28px;
+  padding:18px 16px 20px;
+  overflow:hidden;
+}
+.gal3d .ghd{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.gal3d h2{font-size:36px;line-height:1}
+.gal-stage{
+  position:relative;
+  width:100%;
+  height:clamp(220px,36vw,290px);
+  perspective:1100px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  margin:6px 0 12px;
+}
+.gal-stage.drag{cursor:grabbing}
+.gal-ring{
+  position:relative;
+  width:clamp(176px,38cqw,250px);
+  height:clamp(124px,26cqw,168px);
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.gal-card{
+  /* --k: factor de sobremuestreo (lo fija el JS según la densidad de píxeles). Chrome rasteriza las capas 3D con perspectiva a su
+     tamaño de maquetación y luego las amplía; maquetar la tarjeta a K× y reducirla con scale(1/K) la rasteriza a K× de resolución. */
+  --k:1;
+  position:absolute;
+  inset:auto;
+  left:calc(-50%*(var(--k) - 1));
+  top:calc(-50%*(var(--k) - 1));
+  width:calc(100%*var(--k));
+  height:calc(100%*var(--k));
+  border-radius:calc(16px*var(--k));
+  overflow:hidden;
+  border:calc(1.5px*var(--k)) solid rgba(255,224,160,.28);
+  background:#1c0e3a;
+  box-shadow:0 calc(18px*var(--k)) calc(36px*var(--k)) calc(-12px*var(--k)) rgba(6,2,20,.82),0 0 0 var(--k) rgba(255,255,255,.08) inset;
+  cursor:pointer;
+  transition:border-color .3s ease,box-shadow .3s ease,filter .3s ease;
+  backface-visibility:hidden;
+}
+.gal-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+  transition:transform .45s ease;
+}
+.gal-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 48%,rgba(16,8,38,.84) 100%);
+  pointer-events:none;
+}
+.gal-card .gc-cap{
+  position:absolute;
+  left:calc(10px*var(--k));
+  right:calc(10px*var(--k));
+  bottom:calc(9px*var(--k));
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:calc(6px*var(--k));
+  font:700 calc(10px*var(--k)) Inter,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#fff5d6;
+  text-shadow:0 calc(2px*var(--k)) calc(8px*var(--k)) rgba(0,0,0,.9);
+}
+.gal-card .gc-cap i{font-size:calc(14px*var(--k));color:var(--gold);opacity:.85}
+.gal-card.active{
+  border-color:rgba(255,214,112,.85);
+  box-shadow:0 calc(20px*var(--k)) calc(44px*var(--k)) calc(-10px*var(--k)) rgba(255,94,168,.55),0 0 calc(24px*var(--k)) rgba(255,214,112,.3);
+}
+.gal-card:hover img{transform:scale(1.06)}
+.gal-ctrl{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.gal-nav{display:flex;align-items:center;gap:8px}
+.gal-btn{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(255,214,150,.32);
+  background:linear-gradient(135deg,rgba(255,148,82,.26),rgba(255,94,168,.28) 55%,rgba(139,85,200,.34));
+  color:#fff;
+  font:700 11px Inter,sans-serif;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 6px 16px -6px rgba(8,3,24,.7),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;
+}
+.gal-btn:hover{
+  transform:translateY(-1px);
+  border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(255,148,82,.75),rgba(255,94,168,.78) 55%,rgba(139,85,200,.8));
+  box-shadow:0 10px 22px -6px rgba(255,94,168,.65),0 0 16px rgba(255,214,112,.25);
+}
+.gal-btn:active{transform:scale(.96)}
+.gal-btn.icon-only{width:36px;height:36px;padding:0;font-size:16px}
+
+/* Lightbox contenido dentro del card de la Galería 3D */
+#galModal{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  border-radius:inherit;
+  background:rgba(14,7,34,.9);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .32s cubic-bezier(.2,.8,.2,1),visibility .32s ease;
+}
+#galModal.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.gm-box{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:14px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:rgba(24,12,52,.94);
+  border:1px solid rgba(255,214,150,.32);
+  box-shadow:0 16px 36px -10px rgba(0,0,0,.82),0 0 24px rgba(255,94,168,.2);
+  transform:scale(.92);
+  transition:transform .34s cubic-bezier(.2,.8,.2,1);
+}
+#galModal.open .gm-box{transform:scale(1)}
+.gm-box img{
+  width:100%;
+  flex:1 1 auto;
+  min-height:0;
+  object-fit:contain;
+  display:block;
+  background:#0c051e;
+}
+.gm-bar{
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  padding:8px 12px;
+  background:linear-gradient(90deg,rgba(255,148,82,.16),rgba(255,94,168,.16),rgba(139,85,200,.2));
+}
+
+/* ===== GREETING CARD 3D INTERACTIVA (card.jpg) ===== */
+.gcard-sec{
+  margin-top:28px;
+  padding:22px 18px 24px;
+  text-align:center;
+}
+.gcard-stage{
+  perspective:1050px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:6px 0 10px;
+}
+.gcard{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  border-radius:18px;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  will-change:transform,box-shadow;
+  border:1px solid rgba(255,224,164,.38);
+  background:#1c0e3a;
+  box-shadow:0 22px 44px -16px rgba(6,2,20,.85),0 0 0 1px rgba(255,255,255,.12) inset;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;
+  cursor:pointer;
+}
+.gcard.tilting{transition:transform .08s linear,box-shadow .12s linear}
+.gcard img{
+  width:100%;
+  height:auto;
+  display:block;
+  pointer-events:none;
+}
+.gcard-glare{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(255,246,214,.38) 0%,rgba(255,94,168,.14) 36%,transparent 70%);
+  mix-blend-mode:screen;
+  transition:opacity .3s ease;
+}
+.gcard.tilting .gcard-glare,
+.gcard.tap-shine .gcard-glare{opacity:1}
+
+/* Mapa */
+.mapw{margin-top:26px;padding:16px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mhead .map-vi{height:24px;width:auto;opacity:.92;flex-shrink:0}
+.seg{display:inline-flex;border-radius:99px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.seg button{
+  padding:7px 13px;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  border:0;
+  font:700 11px Inter;
+  cursor:pointer;
+  letter-spacing:.06em;
+  transition:background .25s;
+}
+.seg button.on{background:linear-gradient(100deg,var(--org),var(--pink))}
+.map{
+  position:relative;
+  height:clamp(220px,62vh,460px);
+  margin-top:12px;
+  border-radius:18px;
+  overflow:hidden;
+  background:#1b1340;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),0 10px 26px -12px #000;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+}
+.map.drag{cursor:grabbing}
+.map:fullscreen{height:100vh;border-radius:0}
+.map .in{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.map .in img{display:block;max-width:none;-webkit-user-drag:none;pointer-events:none}
+.map::before,.map::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:22px;
+  z-index:4;
+  pointer-events:none;
+  border:2px solid #fff;
+  opacity:.85;
+}
+.map::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.map::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.mc{position:absolute;right:12px;top:12px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.mc button{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  border:1px solid rgba(255,214,150,.28);
+  background:linear-gradient(135deg,rgba(28,14,58,.78),rgba(82,30,92,.66));
+  backdrop-filter:blur(8px);
+  color:#fff;
+  font-size:17px;
+  cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 14px -4px rgba(8,3,24,.75);
+  transition:background .25s,transform .2s,border-color .25s,box-shadow .25s;
+}
+.mc button:hover{
+  background:linear-gradient(135deg,var(--coral),var(--pink));
+  border-color:var(--gold);
+  transform:scale(1.06);
+  box-shadow:0 8px 18px -4px rgba(255,94,168,.65);
+}
+.mc button:active{transform:scale(.95)}
+.mc button{display:grid;place-items:center;padding:0;line-height:1}
+.mc svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.mz{
+  position:absolute;
+  left:14px;
+  bottom:12px;
+  z-index:5;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.14em;
+  text-shadow:0 1px 8px #000;
+  pointer-events:none;
+}
+
+/* Footer: imagen única (footer.webp) + marca */
+footer.cine{
+  --ftop:clamp(54px,10vh,110px);
+  --fend:230px; /* alto aproximado del bloque de marca/firma bajo la imagen */
+  position:relative;
+  z-index:4;
+  margin-top:0;
+  padding-top:var(--ftop);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  overflow-x:clip;
+  overflow-y:visible;
+  font-size:12px;
+  /* tonos tomados del render: rosa (#cb85a8) arriba → salmón → durazno → naranja (#f09866) y, bajo la imagen,
+     coral más profundo para mantener legible la firma. El arranque es transparente: se funde con el cielo de la página. */
+  background:linear-gradient(180deg,
+    #cb85a8 0,
+    #cb85a8 calc(var(--ftop)*1.15),
+    #dc8ea4 calc(var(--ftop) + (100% - var(--ftop) - var(--fend))*.25),
+    #ea9599 calc(var(--ftop) + (100% - var(--ftop) - var(--fend))*.45),
+    #f5a491 calc(var(--ftop) + (100% - var(--ftop) - var(--fend))*.62),
+    #fcae8d calc(var(--ftop) + (100% - var(--ftop) - var(--fend))*.8),
+    #f09866 calc(100% - var(--fend)),
+    #dd7b5f calc(100% - var(--fend)*.5),
+    #c96a62 100%);
+}
+footer.cine::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:100%;
+  height:380px;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(203,133,168,0) 0,
+    rgba(203,133,168,.008) 6%,
+    rgba(203,133,168,.03) 14%,
+    rgba(203,133,168,.08) 24%,
+    rgba(203,133,168,.17) 34%,
+    rgba(203,133,168,.30) 44%,
+    rgba(203,133,168,.45) 53%,
+    rgba(203,133,168,.62) 63%,
+    rgba(203,133,168,.78) 73%,
+    rgba(203,133,168,.90) 83%,
+    rgba(203,133,168,.97) 92%,
+    #cb85a8 100%);
+}
+footer.cine .footer-render-wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:none;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  pointer-events:none;
+  margin-bottom:-12px;
+}
+/* proporciones originales (width:100% + height:auto); solo se funden los bordes superior e inferior con el degradado */
+footer.cine .footer-render{
+  display:block;
+  width:100%;
+  height:auto;
+  max-width:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 6%,#000 16%,#000 90%,rgba(0,0,0,.5) 96%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.55) 6%,#000 16%,#000 90%,rgba(0,0,0,.5) 96%,transparent 100%);
+}
+footer.cine .footer-grad-bot{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:40%;
+  z-index:3;
+  pointer-events:none;
+  background:none;
+}
+footer.cine .fc{
+  position:relative;
+  z-index:4;
+  text-align:center;
+  padding:0 18px calc(env(safe-area-inset-bottom,0px) + 28px);
+  max-width:620px;
+  line-height:1.7;
+}
+footer.cine .lab{color:#ffe3ef;text-shadow:0 1px 6px rgba(60,18,56,.55);font-size:10px;margin-bottom:8px}
+footer.cine p{font-size:10.5px;opacity:.88;font-weight:500;text-shadow:0 2px 10px rgba(10,4,28,.85)}
+footer.cine .foot-luck{display:block;width:clamp(130px,17vw,200px);height:auto;margin:30px auto 4px}
+footer.cine .sig{margin-top:22px;transform:none;transition:opacity 1.8s ease}
+footer.cine .sig p{text-shadow:0 1px 4px rgba(60,18,56,.5);line-height:1.7;opacity:1}
+footer.cine .sig-name{font-size:9px;font-weight:600;letter-spacing:.3em;color:rgba(255,236,244,.92)}
+footer.cine .sig .sig-legal{
+  max-width:440px;
+  margin:8px auto 0;
+  font-size:7.5px;
+  font-weight:500;
+  letter-spacing:.03em;
+  color:rgba(255,236,244,.86);
+  animation:legalFade 8s ease-in-out infinite;
+}
+@keyframes legalFade{
+  0%,100%{opacity:0}
+  24%,76%{opacity:.78}
+}
+
+/* Cursor personalizado moderno y fluido (solo dispositivos con puntero fino) */
+#cur{
+  position:fixed;
+  inset:0;
+  z-index:500;
+  pointer-events:none;
+  display:none;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+#cur.vis{opacity:1}
+.cur-ring,.cur-dot{
+  position:fixed;
+  top:0;
+  left:0;
+  border-radius:50%;
+  pointer-events:none;
+  will-change:transform,width,height,border-color,background-color,box-shadow;
+}
+.cur-ring{
+  width:30px;
+  height:30px;
+  margin:-15px 0 0 -15px;
+  border:1.5px solid rgba(255,198,90,.75);
+  background:rgba(255,79,163,.06);
+  box-shadow:0 0 14px rgba(255,79,163,.28),inset 0 0 8px rgba(255,198,90,.16);
+  transition:width .22s cubic-bezier(.2,.8,.2,1),height .22s cubic-bezier(.2,.8,.2,1),margin .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,background-color .22s ease,box-shadow .22s ease;
+}
+.cur-dot{
+  width:7px;
+  height:7px;
+  margin:-3.5px 0 0 -3.5px;
+  background:linear-gradient(135deg,#fff5cc,var(--pink));
+  box-shadow:0 0 10px rgba(255,79,163,.85),0 0 4px rgba(255,255,255,.9);
+  transition:width .18s ease,height .18s ease,margin .18s ease,background .18s ease;
+}
+#cur.hov .cur-ring{
+  width:44px;
+  height:44px;
+  margin:-22px 0 0 -22px;
+  border-color:var(--pink);
+  background:rgba(255,79,163,.12);
+  box-shadow:0 0 20px rgba(255,79,163,.45),inset 0 0 12px rgba(255,198,90,.22);
+}
+#cur.hov .cur-dot{
+  width:5px;
+  height:5px;
+  margin:-2.5px 0 0 -2.5px;
+}
+#cur.act .cur-ring{
+  width:24px;
+  height:24px;
+  margin:-12px 0 0 -12px;
+  border-color:#fff5cc;
+  background:rgba(255,198,90,.2);
+}
+#cur.act .cur-dot{
+  width:9px;
+  height:9px;
+  margin:-4.5px 0 0 -4.5px;
+}
+@media(hover:hover) and (pointer:fine){
+  html.has-cur,html.has-cur *{cursor:none!important}
+  html.has-cur #cur{display:block}
+}
+@media(hover:none),(pointer:coarse){
+  #cur{display:none!important}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .palm-item,.flock,.flock *,.lk::after{animation:none!important}
+  *{animation-duration:.01s!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body class="intro-open">
+
+<!-- filtros: color único de las palmeras y brillo interior del logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="palmTint" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#ac8cd0"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="statTintHp" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#ef8eaa"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="statTintSt" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#66d8bf"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="statTintVi" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#9b7cf0"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="innerShine" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="erode" radius="2.5" result="core"/>
+    <!-- filo de luz en los bordes superiores, por dentro -->
+    <feOffset in="core" dy="4" result="down"/>
+    <feComposite in="core" in2="down" operator="out"/>
+    <feGaussianBlur stdDeviation="1.3" result="rimSoft"/>
+    <feFlood flood-color="#fff6e0" flood-opacity=".95"/>
+    <feComposite in2="rimSoft" operator="in"/>
+    <feComposite in2="core" operator="in" result="top"/>
+    <!-- reflejo rosado tenue en los bordes inferiores -->
+    <feOffset in="core" dy="-3" result="up"/>
+    <feComposite in="core" in2="up" operator="out"/>
+    <feGaussianBlur stdDeviation="1.6" result="lowSoft"/>
+    <feFlood flood-color="#ffb4e6" flood-opacity=".6"/>
+    <feComposite in2="lowSoft" operator="in"/>
+    <feComposite in2="core" operator="in" result="low"/>
+    <feMerge result="light"><feMergeNode in="top"/><feMergeNode in="low"/></feMerge>
+    <feBlend in="light" in2="SourceGraphic" mode="screen"/>
+    <feComposite in2="SourceAlpha" operator="in"/>
+  </filter>
+</svg>
+
+<!-- PANTALLA DE INICIO (INTRO / WELCOME) -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Pantalla de inicio">
+  <!-- Introducción audiovisual previa: al terminar (o al omitirla) da paso a «Luck presents» -->
+  <div class="scr on" id="sv" aria-label="Video de introducción">
+    <video preload="none" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate nofullscreen" aria-hidden="true" tabindex="-1"></video>
+    <div class="sv-load" aria-hidden="true"></div>
+    <div class="sv-vig" aria-hidden="true"></div>
+  </div>
+  <div class="scr" id="s0">
+    <span class="nt" data-t="Luck" style="font-size:clamp(88px,32vmin,190px)"></span>
+    <div class="pr">presents</div>
+  </div>
+  <div class="scr" id="s1">
+    <div class="sbg" aria-hidden="true">
+      <i style="background-image:url(https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/background1.jpeg)"></i>
+      <i style="background-image:url(https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/background2.jpg)"></i>
+      <i style="background-image:url(https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/background3.jpg)"></i>
+    </div>
+    <div class="sg" aria-hidden="true"></div>
+    <div class="s1-top">
+      <img class="svgvi vtr" src="https://raw.githubusercontent.com/eamxat/luckimages/fb19ce441f90f0a38dccc1933c1a920700775987/gta-vi.svg" alt="GTA VI">
+    </div>
+    <div class="rbox">
+      <img class="r2" src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/render2.png" alt="Render principal" decoding="async">
+    </div>
+    <div class="sg2" aria-hidden="true"></div>
+    <div class="wl">
+      <div class="w1">BIENVENIDO A MI <span class="nt xn" data-t="Xatspace"></span></div>
+      <span class="lk s1-logo-wrap"><img class="s1-logo" src="https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/logoluck.svg" alt="Luck" decoding="async"></span>
+      <button type="button" class="intro-btn" id="enterBtn">
+        <span class="bp bp-l" aria-hidden="true"><img class="pb" src="https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/palmera2.svg" alt="" decoding="async" onerror="this.remove()"><img class="pf" src="https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/palmera1.svg" alt="" decoding="async" onerror="this.remove()"></span>
+        <span class="bp bp-r" aria-hidden="true"><img class="pb" src="https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/palmera1.svg" alt="" decoding="async" onerror="this.remove()"><img class="pf" src="https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/palmera2.svg" alt="" decoding="async" onerror="this.remove()"></span>
+        <span>INGRESAR</span>
+        <i class="ph-bold ph-arrow-right"></i>
+      </button>
+      <div class="intro-sub">Vice City · Leonida</div>
+    </div>
+  </div>
+</div>
+
+<!-- FONDO AMBIENTAL -->
+<div class="stage" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="sky2"></div>
+</div>
+<div class="grain"></div>
+
+<div id="cur" aria-hidden="true">
+  <span class="cur-ring"></span>
+  <span class="cur-dot"></span>
+</div>
+
+<!-- HUD -->
+<header class="hud" id="hud">
+  <div class="bars" aria-label="Estadísticas de vida, stamina y visión">
+    <div class="stat-row stat-hp">
+      <span class="stat-ico" aria-hidden="true"><img src="https://raw.githubusercontent.com/eamxat/luckimages/c000dba78b43a540a23a66e1b533e1119c88b9c0/heart.svg" alt=""></span>
+      <b class="stat-track"><i id="b1" style="width:100%"></i></b>
+    </div>
+    <div class="stat-row stat-st">
+      <span class="stat-ico" aria-hidden="true"><img src="https://raw.githubusercontent.com/eamxat/luckimages/c000dba78b43a540a23a66e1b533e1119c88b9c0/stamina.svg" alt=""></span>
+      <b class="stat-track"><i id="b2" style="width:100%"></i></b>
+    </div>
+    <div class="stat-row stat-vi">
+      <span class="stat-ico" aria-hidden="true"><img src="https://raw.githubusercontent.com/eamxat/luckimages/c000dba78b43a540a23a66e1b533e1119c88b9c0/eye.svg" alt=""></span>
+      <b class="stat-track"><i id="b3" style="width:100%"></i></b>
+    </div>
+  </div>
+  <div class="money" aria-label="Indicadores de dinero y efectivo">
+    <div class="money-row bank">
+      <b class="money-val" id="m1">$0</b>
+      <span class="money-ring" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <circle class="ring-track" cx="20" cy="20" r="17"></circle>
+          <circle class="ring-prog" id="m1Ring" cx="20" cy="20" r="17"></circle>
+        </svg>
+        <img class="ring-ico" src="https://raw.githubusercontent.com/eamxat/luckimages/c000dba78b43a540a23a66e1b533e1119c88b9c0/buckme.svg" alt="" onerror="this.remove()">
+      </span>
+    </div>
+    <div class="money-row cash">
+      <b class="money-val" id="m2">$0</b>
+      <span class="money-ring" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <circle class="ring-track" cx="20" cy="20" r="17"></circle>
+          <circle class="ring-prog" id="m2Ring" cx="20" cy="20" r="17"></circle>
+        </svg>
+        <img class="ring-ico" src="https://raw.githubusercontent.com/eamxat/luckimages/c000dba78b43a540a23a66e1b533e1119c88b9c0/cash.svg" alt="" onerror="this.remove()">
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="world">
+<div class="palms-layer" id="palms" aria-hidden="true"></div>
+
+<!-- SECCIÓN INICIAL DEL XATSPACE (Reconstruida) -->
+<section class="hero-stage" id="hero" aria-label="Bienvenida al Xatspace">
+  <!-- Backgrounds integrados -->
+  <div class="hero-bgs" aria-hidden="true">
+    <i style="background-image:url(https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/background1.jpeg)"></i>
+    <i style="background-image:url(https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/background2.jpg)"></i>
+    <i style="background-image:url(https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/background3.jpg)"></i>
+  </div>
+  <div class="hero-grad-top" aria-hidden="true"></div>
+
+  <!-- Bandada de gaviotas -->
+  <div class="flock f1" aria-hidden="true">
+    <svg viewBox="0 0 60 32" fill="currentColor"><path class="wl-w" d="M30.5 15C24 7 14 5 1 13C13 10.5 22 13 29 20Z"/><path class="wr-w" d="M29.5 15C37 6 47 3 59 8C47 8 38 12 31 20Z"/><path d="M27 15.5Q30 13 33 15.5L30 22Z"/></svg>
+    <svg viewBox="0 0 60 32" fill="currentColor"><path class="wl-w" d="M30.5 15C24 7 14 5 1 13C13 10.5 22 13 29 20Z"/><path class="wr-w" d="M29.5 15C37 6 47 3 59 8C47 8 38 12 31 20Z"/><path d="M27 15.5Q30 13 33 15.5L30 22Z"/></svg>
+    <svg viewBox="0 0 60 32" fill="currentColor"><path class="wl-w" d="M30.5 15C24 7 14 5 1 13C13 10.5 22 13 29 20Z"/><path class="wr-w" d="M29.5 15C37 6 47 3 59 8C47 8 38 12 31 20Z"/><path d="M27 15.5Q30 13 33 15.5L30 22Z"/></svg>
+  </div>
+
+  <!-- Logotipo principal (logoluck.svg) + GTA VI blanco -->
+  <div class="hero-top">
+    <div class="hero-logo">
+      <span class="lk"><img class="hero-logo-img" src="https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/logoluck.svg" alt="Luck" decoding="async"></span>
+    </div>
+  </div>
+
+  <!-- Renders principales: RENDER 4 como protagonista superior + renders existentes -->
+  <div class="hero-render-wrap">
+    <div class="rs" id="rs">
+      <img class="on" src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/render.png" alt="Render principal 1" decoding="async" onerror="this.remove()">
+      <img src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/render2.png" alt="Render principal 2" decoding="async" onerror="this.remove()">
+      <img src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/render5.png" alt="Render principal 3" decoding="async" onerror="this.remove()">
+    </div>
+  </div>
+
+  <!-- Gradiente inferior cinematográfico hacia el resto de la interfaz -->
+  <div class="hero-grad-bot" aria-hidden="true"></div>
+
+  <!-- Bienvenida principal + selector de renders -->
+  <div class="hero-footer">
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- RESTO DE LA INTERFAZ DEL XATSPACE CON PALMERAS Y GAVIOTAS DISTRIBUIDAS -->
+<div class="main-wrap">
+  <main>
+    <section class="prof glass rv">
+      <div class="av"><img src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/profile%20picture.jpg" alt="Luck" onerror="this.style.visibility='hidden'"></div>
+      <div>
+        <h1 class="vc"><span class="nt" data-t="Luck" data-fk="2" style="font-size:54px"></span><small><img class="yr-flag" src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/spain.webp" alt="España" decoding="async" onerror="this.remove()">(2002)</small></h1>
+        <div class="on-l is-unknown" id="onlineStatus" aria-live="polite"><i></i><span id="onlineText">Estado no disponible</span></div>
+      </div>
+    </section>
+
+  <section class="yt glass rv">
+    <div class="hd"><h2 class="vc">Leonida Radio</h2><small class="zs">Playlist</small></div>
+    <div class="fr">
+      <iframe src="https://www.youtube.com/embed/videoseries?si=4bNBp0cowMcJIRX4&list=PLQZuxG28VdTo" title="Playlist de YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="clock glass rv" aria-label="Hora y fecha locales">
+    <div>
+      <small id="cdate"></small>
+      <span id="ctz" class="vc grad" style="font-size:16px"></span>
+    </div>
+    <time class="vc hm grad" id="chm">--:--:--</time>
+  </section>
+
+  <div class="mq vc" aria-hidden="true"><div id="mq"></div></div>
+
+  <section class="chap rv">
+    <div class="neon" data-src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/ffx_titles_chapter4b.webp" style="--nh:clamp(56px,13vw,92px)"></div>
+  </section>
+
+  <!-- GALERÍA 3D GIRATORIA — LEONIDA -->
+  <section class="gal3d glass rv" id="leonidaGallery" aria-label="Galería 3D de Leonida">
+    <div class="ghd">
+      <h2 class="vc grad">Galería de Leonida</h2>
+    </div>
+    <div class="gal-stage" id="galStage">
+      <div class="gal-ring" id="galRing"></div>
+    </div>
+    <div class="gal-ctrl">
+      <div class="gal-nav">
+        <button type="button" class="gal-btn icon-only" id="galPrev" aria-label="Imagen anterior"><i class="ph-bold ph-caret-left"></i></button>
+        <button type="button" class="gal-btn icon-only" id="galNext" aria-label="Imagen siguiente"><i class="ph-bold ph-caret-right"></i></button>
+        <button type="button" class="gal-btn" id="galZoom"><i class="ph-bold ph-magnifying-glass-plus"></i><span>Ampliar</span></button>
+      </div>
+    </div>
+    <!-- Vista ampliada contenida dentro del card de la Galería 3D -->
+    <div id="galModal" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+      <div class="gm-box">
+        <img id="gmImg" alt="Vista ampliada de Leonida">
+        <div class="gm-bar">
+          <div class="gal-nav">
+            <button type="button" class="gal-btn icon-only" id="gmPrev" aria-label="Anterior"><i class="ph-bold ph-caret-left"></i></button>
+            <button type="button" class="gal-btn icon-only" id="gmNext" aria-label="Siguiente"><i class="ph-bold ph-caret-right"></i></button>
+            <button type="button" class="gal-btn" id="gmClose"><i class="ph-bold ph-x"></i><span>Cerrar</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GREETING CARD 3D INTERACTIVA -->
+  <section class="gcard-sec glass rv" id="greetingCard" aria-label="Greeting Card de Leonida">
+    <div class="gcard-stage">
+      <div class="gcard" id="gcard">
+        <img src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/card.jpg" alt="Greetings from Leonida" decoding="async">
+        <div class="gcard-glare" id="gcardGlare" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mapw glass rv">
+    <div class="mhead">
+      <h2 class="vc grad">Mapa de Leonida</h2>
+      <img class="svgvi map-vi" src="https://raw.githubusercontent.com/eamxat/luckimages/fb19ce441f90f0a38dccc1933c1a920700775987/gta-vi.svg" alt="GTA VI">
+    </div>
+    <div class="map" id="map">
+      <div class="in" id="in"><img id="mi" alt="Mapa de Leonida"></div>
+      <div class="mc">
+        <button id="zi" title="Acercar">+</button>
+        <button id="zo" title="Alejar">−</button>
+        <button id="zr" type="button" title="Centrar mapa" aria-label="Centrar mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
+      </div>
+      <div class="mz" id="mz">100%</div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<footer class="cine">
+  <div class="flock f2" aria-hidden="true">
+    <svg viewBox="0 0 60 32" fill="currentColor"><path class="wl-w" d="M30.5 15C24 7 14 5 1 13C13 10.5 22 13 29 20Z"/><path class="wr-w" d="M29.5 15C37 6 47 3 59 8C47 8 38 12 31 20Z"/><path d="M27 15.5Q30 13 33 15.5L30 22Z"/></svg>
+    <svg viewBox="0 0 60 32" fill="currentColor"><path class="wl-w" d="M30.5 15C24 7 14 5 1 13C13 10.5 22 13 29 20Z"/><path class="wr-w" d="M29.5 15C37 6 47 3 59 8C47 8 38 12 31 20Z"/><path d="M27 15.5Q30 13 33 15.5L30 22Z"/></svg>
+    <svg viewBox="0 0 60 32" fill="currentColor"><path class="wl-w" d="M30.5 15C24 7 14 5 1 13C13 10.5 22 13 29 20Z"/><path class="wr-w" d="M29.5 15C37 6 47 3 59 8C47 8 38 12 31 20Z"/><path d="M27 15.5Q30 13 33 15.5L30 22Z"/></svg>
+  </div>
+  <div class="footer-render-wrap" aria-hidden="true">
+    <img class="footer-render" src="https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/footer.webp" alt="" decoding="async" onerror="this.remove()">
+  </div>
+  <div class="footer-grad-bot" aria-hidden="true"></div>
+  <div class="fc">
+    <img class="foot-luck" src="https://raw.githubusercontent.com/eamxat/luckimages/f7deb11cee7fabfb2b03fc58448a5b2a93cd0318/logoluck2.svg" alt="Luck" decoding="async">
+    <div class="sig rv">
+      <p class="sig-name">XATFRAME DESIGN — EAM96</p>
+      <p class="sig-legal">Fan page no oficial. Sin afiliación con Rockstar Games ni Take-Two. Grand Theft Auto y sus imágenes son © de sus propietarios.</p>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),
+      $$=s=>[...document.querySelectorAll(s)],
+      R='https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/';
+
+/* ---------- HUD ---------- */
+function money(){
+  const CIRC=2*Math.PI*17;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const easeInOut=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+
+  /* Interpolación fluida sincronizada entre cifra y anillo circular */
+  function createGauge(valEl,ringEl,toPct){
+    const st={val:0,pct:0,raf:0};
+    const render=(v,p)=>{
+      st.val=v; st.pct=p;
+      valEl.textContent='$'+Math.round(v).toLocaleString('en-US');
+      ringEl.style.strokeDashoffset=(CIRC*(1-clamp(p,0,1))).toFixed(2);
+    };
+    const animateTo=(targetVal,dur)=>{
+      if(st.raf)cancelAnimationFrame(st.raf);
+      const fromV=st.val, fromP=st.pct, toP=toPct(targetVal), t0=performance.now();
+      (function step(t){
+        const k=Math.min(1,(t-t0)/dur), e=easeInOut(k);
+        render(fromV+(targetVal-fromV)*e, fromP+(toP-fromP)*e);
+        if(k<1)st.raf=requestAnimationFrame(step);
+        else st.raf=0;
+      })(t0);
+    };
+    return {animateTo, get val(){return st.val}};
+  }
+
+  /* Indicador superior (Dinero): alterna fluidamente entre miles y millones */
+  const BANK_MAX=5000000;
+  const bankPct=v=>v>=BANK_MAX?1:clamp(Math.pow(v/BANK_MAX,0.34),0.08,1);
+  const bank=createGauge($('#m1'),$('#m1Ring'),bankPct);
+  let bankInMillions=false;
+
+  function nextBank(){
+    bankInMillions=!bankInMillions||Math.random()<0.42;
+    let target;
+    if(Math.random()<0.16){
+      target=BANK_MAX; /* alcanza el máximo (100% en la barra circular) */
+    }else if(bankInMillions){
+      target=Math.round((1050000+Math.random()*(BANK_MAX-1150000))/50)*50;
+    }else{
+      target=Math.round((8500+Math.random()*940000)/10)*10;
+    }
+    bank.animateTo(target,1500+Math.random()*700);
+    setTimeout(nextBank,3400+Math.random()*2800);
+  }
+  bank.animateTo(15150,1800);
+  setTimeout(nextBank,3600);
+
+  /* Indicador inferior (Efectivo): variaciones independientes y coherentes */
+  const CASH_MAX=25000;
+  const cashPct=v=>v>=CASH_MAX?1:clamp(v/CASH_MAX,0.06,1);
+  const cash=createGauge($('#m2'),$('#m2Ring'),cashPct);
+
+  function nextCash(){
+    let target;
+    const r=Math.random();
+    if(r<0.14){
+      target=CASH_MAX; /* tope de efectivo (100%) */
+    }else if(r<0.55){
+      target=Math.round((250+Math.random()*4200)/10)*10;
+    }else{
+      target=Math.round((4500+Math.random()*(CASH_MAX-5000))/25)*25;
+    }
+    cash.animateTo(target,1200+Math.random()*650);
+    setTimeout(nextCash,2700+Math.random()*2500);
+  }
+  cash.animateTo(700,1500);
+  setTimeout(nextCash,2900);
+
+  /* Animación dinámica independiente para VIDA (#b1), STAMINA (#b2) y VISIÓN (#b3) */
+  function startStatLoop(sel,min,max,minDelay,maxDelay,startVal){
+    const el=$(sel);
+    if(!el)return;
+    let cur=startVal;
+    el.style.width=cur+'%';
+    (function step(){
+      const goUp=cur<min+15?true:cur>max-10?false:Math.random()>.48;
+      const delta=12+Math.random()*34;
+      cur=Math.round(clamp(cur+(goUp?delta:-delta),min,max));
+      el.style.width=cur+'%';
+      setTimeout(step,minDelay+Math.random()*(maxDelay-minDelay));
+    })();
+  }
+  setTimeout(()=>startStatLoop('#b1',35,100,2600,4600,100),1800);
+  setTimeout(()=>startStatLoop('#b2',24,100,1900,3600,100),1200);
+  setTimeout(()=>startStatLoop('#b3',28,100,2300,4200,100),2200);
+}
+
+/* ---------- Reveal en scroll ---------- */
+function reveal(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target)}
+  }),{threshold:.12});
+  $$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i*.08)+'s'; io.observe(e)});
+}
+
+/* ---------- Efecto Neón ---------- */
+function neonize(el){
+  const t=el.dataset.t, fk=el.dataset.fk!=null?+el.dataset.fk:1;
+  el.innerHTML=['u','g3','g2','c'].map(k=>
+    '<span class="L '+k+'" aria-hidden="true">'+
+    [...t].map((c,i)=>'<i'+(i===fk?' class="fk"':'')+'>'+c+'</i>').join('')+
+    '</span>'
+  ).join('');
+  el.setAttribute('aria-label',t);
+}
+$$('.nt').forEach(neonize);
+$$('.neon[data-src]').forEach(n=>{
+  const s=n.dataset.src, u='url('+s+')';
+  n.innerHTML='<i class="nh"><b style="--m:'+u+'"></b></i><i class="nm"><b style="--m:'+u+'"></b></i>'+
+    '<img class="no" src="'+s+'" alt="" aria-hidden="true" decoding="async">'+
+    '<img class="nc" src="'+s+'" alt="Chapter" decoding="async" onerror="this.closest(\'.neon\').remove()">';
+});
+
+/* ---------- Video de introducción (antes de «Luck presents») ---------- */
+(function(){
+  const sv=$('#sv');
+  const announce=()=>{window.__xsVideoDone=true;document.dispatchEvent(new Event('xs:video-done'))};
+  if(!sv){announce();return}
+  const v=sv.querySelector('video');
+  if(!v){sv.remove();announce();return}
+
+  const RAW='https://raw.githubusercontent.com/eamxat/luckimages/refs/heads/main/intro.mp4';
+  const LOCAL='intro.mp4'; /* copia local opcional junto al HTML (para pruebas locales): solo se usa si falla la URL RAW */
+  const CDN='https://cdn.jsdelivr.net/gh/eamxat/luckimages@main/intro.mp4'; /* último recurso */
+  const TARGET=.28; /* volumen de reproducción (≈28 %) */
+  /* iOS/Safari móvil ignora video.volume (siempre 1): ahí el volumen se controla con un GainNode */
+  const probe=document.createElement('video'); probe.volume=.5;
+  const volLocked=probe.volume!==.5;
+  let finished=false, soundOn=false, fadedOut=false, started=false, cur=0, ramp=0, gain=null, ctx=null, wd=0, stage=0, blobURL=null;
+  const log=(...a)=>{try{console.info('[intro-video]',...a)}catch(e){}};
+
+  function setVol(x){
+    cur=x;
+    if(gain){gain.gain.value=x}
+    else{try{v.volume=Math.max(0,Math.min(1,x))}catch(e){}}
+  }
+  function rampTo(to,ms){
+    cancelAnimationFrame(ramp);
+    const from=cur,t0=performance.now();
+    (function step(t){
+      const p=Math.min(1,(t-t0)/ms);
+      setVol(from+(to-from)*(p*p*(3-2*p)));
+      if(p<1)ramp=requestAnimationFrame(step);
+    })(t0);
+  }
+  function initGain(){
+    if(gain||!volLocked)return;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;
+      ctx=new AC();
+      const src=ctx.createMediaElementSource(v);
+      gain=ctx.createGain(); gain.gain.value=0;
+      src.connect(gain); gain.connect(ctx.destination);
+    }catch(e){gain=null}
+  }
+  /* activa el sonido (solo posible tras un gesto del usuario que no sea el clic de avance) */
+  function enableSound(){
+    if(finished)return;
+    if(!soundOn){
+      if(volLocked){initGain(); if(!gain)return; if(ctx.state==='suspended')ctx.resume()}
+      setVol(0); v.muted=false; soundOn=true;
+      rampTo(TARGET,900);
+    }
+    if(v.paused){const q=v.play(); if(q&&q.catch)q.catch(()=>{})}
+  }
+
+  /* Encuadre adaptable: respeta la proporción real del video. Si es casi igual a la de la pantalla se rellena (recorte mínimo);
+     si no, se muestra completo y sus bordes se funden con el fondo. */
+  function fit(){
+    const W=sv.clientWidth,H=sv.clientHeight,vw=v.videoWidth,vh=v.videoHeight;
+    if(!vw||!vh||!W||!H)return;
+    const near=Math.abs(Math.log((vw/vh)/(W/H)))<.1;
+    const k=near?Math.max(W/vw,H/vh):Math.min(W/vw,H/vh);
+    v.style.width=Math.round(vw*k)+'px';
+    v.style.height=Math.round(vh*k)+'px';
+    sv.classList.toggle('feather',!near);
+  }
+
+  function finish(why){
+    if(finished)return;
+    finished=true;
+    log('fin:',why||'ok');
+    clearTimeout(wd);
+    if(soundOn)rampTo(0,550);
+    announce(); /* «Luck presents» aparece en fundido SOBRE el video (sin pantallas negras) */
+    setTimeout(()=>{
+      sv.classList.remove('on');
+      setTimeout(()=>{
+        try{v.pause()}catch(e){}
+        v.removeAttribute('src'); try{v.load()}catch(e){}
+        if(blobURL)try{URL.revokeObjectURL(blobURL)}catch(e){}
+        if(ctx)try{ctx.close()}catch(e){}
+        sv.remove();
+      },1200);
+    },1100);
+  }
+  /* El video NO se salta por lentitud: solo se abandona si pasan 30 s sin recibir ningún dato */
+  const bump=()=>{clearTimeout(wd);wd=setTimeout(()=>finish('sin datos durante 30 s'),30000)};
+
+  /* Autoplay: primero con sonido (a volumen 0 y subiendo); si el navegador lo bloquea → se reproduce silenciado (sin controles ni botones) */
+  function attempt(){
+    if(finished)return;
+    /* CAUSA DEL FALLO ANTERIOR: arrancar a volumen 0 y subirlo después sin interacción del usuario hace que Chrome PAUSE el video
+       ('Unmuting failed and the element was paused'). Ahora el volumen final (28 %) se fija ANTES de reproducir y no se modifica
+       durante el autoplay: si el navegador permite sonido, suena a ese volumen; si no, se reproduce silenciado. */
+    if(volLocked){v.muted=true}else{v.volume=TARGET;cur=TARGET;v.muted=false}
+    const p=v.play();
+    if(!p||!p.then)return;
+    p.then(()=>{
+      if(!volLocked&&!v.muted)soundOn=true;
+    }).catch(err=>{
+      if(!err||err.name!=='NotAllowedError')return; /* otros fallos (fuente no válida / cambio de fuente) los gestiona el evento 'error' */
+      v.muted=true;
+      const q=v.play();
+      if(q&&q.catch)q.catch(e2=>{
+        if(e2&&e2.name==='NotAllowedError'){ /* ni silenciado lo permite (p. ej. ahorro de batería): se muestra el primer fotograma y el clic en pantalla sigue avanzando */
+          clearTimeout(wd); sv.classList.add('play');
+        }
+      });
+    });
+  }
+
+  /* Cadena de carga: 1) URL RAW directa → 2) misma URL como Blob con MIME video/mp4 (arregla servidores que
+     responden application/octet-stream, p. ej. Safari) → 3) copia local intro.mp4 → 4) jsDelivr → 5) continuar sin video */
+  function load(){
+    if(finished)return;
+    if(stage===0){v.src=RAW}
+    else if(stage===1){
+      log('reintento vía Blob');
+      clearTimeout(wd); wd=setTimeout(()=>finish('descarga demasiado lenta'),90000);
+      fetch(RAW,{mode:'cors'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()})
+        .then(b=>{ if(finished)return; blobURL=URL.createObjectURL(new Blob([b],{type:'video/mp4'})); v.src=blobURL; v.load(); attempt() })
+        .catch(e=>{log('Blob falló',e&&e.message); stage=2; bump(); load()});
+      return;
+    }
+    else if(stage===2){log('reintento con copia local'); v.src=LOCAL}
+    else if(stage===3){log('reintento vía jsDelivr'); v.src=CDN}
+    else{finish('no se pudo cargar el video');return}
+    v.load(); attempt();
+  }
+
+  v.addEventListener('loadedmetadata',()=>{fit();bump()});
+  v.addEventListener('loadeddata',()=>{fit();sv.classList.add('play');bump()}); /* primer fotograma ya visible */
+  v.addEventListener('progress',bump);
+  v.addEventListener('canplay',bump);
+  v.addEventListener('waiting',bump);
+  v.addEventListener('playing',()=>{started=true;fit();sv.classList.add('play');bump()});
+  v.addEventListener('timeupdate',()=>{
+    bump();
+    if(!fadedOut&&soundOn&&v.duration&&v.duration-v.currentTime<.9){fadedOut=true;rampTo(0,800)}
+  });
+  v.addEventListener('ended',()=>finish('ended'));
+  /* red de seguridad: si el navegador pausa el video por política de autoplay, se reanuda silenciado (máx. 3 veces) */
+  let resumes=0;
+  v.addEventListener('pause',()=>{
+    if(finished||v.ended||resumes>=3||document.visibilityState!=='visible')return;
+    resumes++; log('pausado por el navegador → se reanuda silenciado');
+    v.muted=true; soundOn=false; const q=v.play(); if(q&&q.catch)q.catch(()=>{});
+  });
+  v.addEventListener('error',()=>{
+    if(finished)return;
+    log('error en fase',stage,v.error&&v.error.code,v.error&&v.error.message);
+    if(started){finish('error durante la reproducción');return}
+    stage++; load();
+  });
+  addEventListener('resize',fit);
+  addEventListener('orientationchange',()=>setTimeout(fit,250));
+
+  /* Clic / toque sobre el video o la pantalla: pasa de inmediato a «Luck presents». finish() es idempotente (flag «finished»),
+     así que un clic y el evento «ended» nunca ejecutan la transición dos veces. */
+  sv.addEventListener('click',()=>finish('clic'));
+  /* Enter / Espacio avanzan igual que el clic (en captura, para que no salten también «Luck presents»); otras teclas habilitan el sonido */
+  addEventListener('keydown',e=>{
+    if(finished)return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();finish('teclado')}
+    else if(!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey)enableSound();
+  },true);
+
+  /* Arranque: un único elemento <video>, una única descarga activa */
+  if(volLocked)v.crossOrigin='anonymous';
+  v.preload='auto';
+  bump();
+  load();
+})();
+
+/* ---------- Pantalla de inicio (INTRO / WELCOME) y transición a MAIN PAGE ---------- */
+(function(){
+  const intro=$('#intro'), s0=$('#s0'), s1=$('#s1'), enterBtn=$('#enterBtn');
+  if(!intro){money(); reveal(); $('#hud').classList.add('on'); return}
+  let stage=0, entered=false;
+  const toWelcome=()=>{
+    if(stage!==0)return;
+    stage=1;
+    s0.classList.remove('on');
+    s1.classList.add('on');
+  };
+  let autoTimer, armedAt=0; /* armedAt: tras saltar el video con un clic, los clics/teclas inmediatos no se saltan también «Luck presents» */
+  const startS0=()=>{
+    if(stage!==0)return;
+    s0.classList.add('on');
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(toWelcome,2400);
+  };
+  if(window.__xsVideoDone)startS0(); else document.addEventListener('xs:video-done',()=>{armedAt=performance.now()+700;startS0()},{once:true});
+  s0.addEventListener('click',()=>{if(performance.now()<armedAt)return; clearTimeout(autoTimer); toWelcome()});
+
+  function enterMain(){
+    if(entered)return;
+    entered=true;
+    clearTimeout(autoTimer);
+    document.body.classList.remove('intro-open');
+    intro.classList.add('out');
+    setTimeout(()=>intro.remove(),1000);
+    $('#hud').classList.add('on');
+    money();
+    reveal();
+  }
+  enterBtn.addEventListener('click',enterMain);
+  addEventListener('keydown',e=>{
+    if(entered)return;
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      if(stage===0){if(e.repeat||performance.now()<armedAt)return; clearTimeout(autoTimer); toWelcome()}
+      else enterMain();
+    }
+  });
+})();
+
+/* ---------- Cursor personalizado fluido (solo puntero fino) ---------- */
+(function(){
+  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
+  if(!fine.matches)return;
+  const cu=$('#cur'), ring=cu.querySelector('.cur-ring'), dot=cu.querySelector('.cur-dot');
+  let tx=-100, ty=-100, rx=-100, ry=-100, active=false;
+  document.documentElement.classList.add('has-cur');
+
+  const interactive='a,button,input,select,textarea,[role="button"],.map,.gal-card,.gal-stage,.gcard';
+  function loop(){
+    rx+=(tx-rx)*.22;
+    ry+=(ty-ry)*.22;
+    ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;
+    if(active)requestAnimationFrame(loop);
+  }
+  addEventListener('pointermove',e=>{
+    if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+    tx=e.clientX; ty=e.clientY;
+    dot.style.transform=`translate3d(${tx}px,${ty}px,0)`;
+    if(!active){
+      rx=tx; ry=ty;
+      ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;
+      active=true;
+      cu.classList.add('vis');
+      requestAnimationFrame(loop);
+    }
+    cu.classList.toggle('hov',!!(e.target&&e.target.closest&&e.target.closest(interactive)));
+  },{passive:true});
+  addEventListener('pointerdown',e=>{
+    if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+    cu.classList.add('act');
+  },{passive:true});
+  addEventListener('pointerup',()=>cu.classList.remove('act'),{passive:true});
+  document.addEventListener('mouseleave',()=>{active=false; cu.classList.remove('vis','hov','act')});
+  addEventListener('blur',()=>{active=false; cu.classList.remove('vis','hov','act')});
+})();
+
+/* ---------- Palmeras: repartidas según la altura real de la página ---------- */
+(function(){
+  const layer=$('#palms');
+  if(!layer)return;
+  const base='https://raw.githubusercontent.com/eamxat/luckimages/f386c4b973aa9c55c16644a785fff902f06987d2/';
+  const ratio={}, pool=[];
+  /* ritmo de composición: tamaño, entrada hacia el centro (en anchos) y separación.
+     Las pequeñas son las lejanas: más tenues y algo metidas hacia dentro. */
+  const RHYTHM={
+    l:[[1.28,0,.50],[.62,.42,.62],[.94,.06,1.02],[.56,.22,.66],[1.16,-.04,.58],[.72,.34,.98]],
+    r:[[.88,.02,.46],[1.34,-.06,.74],[.58,.40,.56],[1.02,.04,1.04],[.66,.26,.60],[1.20,0,.82]]
+  };
+  function place(){
+    const H=layer.clientHeight, W=layer.clientWidth;
+    if(!H||!ratio[1]||!ratio[2])return;
+    const small=W<=960;
+    const footEl=document.querySelector('footer.cine');
+    const footLift=footEl?footEl.offsetHeight:160; /* las palmeras terminan donde empieza el footer */
+    const limitH=Math.max(0,H-footLift-8);
+    let used=0;
+    ['l','r'].forEach((side,n)=>{
+      const start=document.getElementById('hero').offsetHeight;
+      let top=start+(n?190:20), k=0, last=false;
+      while(!last){
+        let el=pool[used];
+        if(!el){
+          el=new Image(); el.alt='';
+          layer.appendChild(el); pool.push(el);
+        }
+        used++;
+        const [size,inset,gap]=RHYTHM[side][k%6], v=(k+n)%2+1;
+        el.src=base+'palmera'+v+'.svg';
+        el.className='palm-item'+(side==='r'?' flip':'');
+        el.style.cssText='';
+        const full=el.offsetWidth, w=full*size, h=w*ratio[v];
+        el.style.width=w+'px';
+        el.style[side==='l'?'left':'right']=(full*(small?inset*.4:inset)-w*.17)+'px';
+        el.style.opacity=size<.7?.58:size<1?.78:.96;
+        el.style.zIndex=Math.round(size*10);
+        /* la última de cada lado se eleva para quedar siempre por encima del footer */
+        last=top+h*gap+h>=limitH;
+        const topY=last?Math.max(top,limitH-h):top;
+        el.style.top=topY+'px';
+        if(topY+h>limitH)el.style.display='none'; /* si no cabe antes del footer, no se muestra */
+        el.style.animationDuration=(7.5+size*3)+'s';
+        el.style.animationDelay=(-k*2.3-n*1.7)+'s';
+        top+=Math.max(small?300:230,h*gap+90); k++;
+      }
+    });
+    pool.slice(used).forEach(el=>el.style.display='none');
+  }
+  function reveal(){
+    const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.6)));
+    layer.style.setProperty('--palm-in',(p*p*(3-2*p)).toFixed(3));
+  }
+  addEventListener('scroll',reveal,{passive:true});
+  addEventListener('resize',reveal);
+  reveal();
+  [1,2].forEach(v=>{
+    const i=new Image();
+    i.onload=()=>{ratio[v]=i.naturalWidth?i.naturalHeight/i.naturalWidth:1.4; place()};
+    i.src=base+'palmera'+v+'.svg';
+  });
+  let t;
+  const later=()=>{clearTimeout(t); t=setTimeout(place,120)};
+  new ResizeObserver(later).observe(document.querySelector('.world'));
+  addEventListener('resize',later);
+})();
+
+/* ---------- Marquee ---------- */
+$('#mq').textContent='WELCOME TO MY XATSPACE ★ VICE CITY ★ ONLY IN LEONIDA ★ Luck (2002) ★ '.repeat(8);
+
+/* ---------- Hero: Renders con transición suave y parallax ligero ---------- */
+let hs=$$('#rs img'), hi=0, ha;
+const dots=$('#dots');
+function setH(i){
+  if(!hs.length)return;
+  hi=i%hs.length;
+  hs.forEach((s,k)=>s.classList.toggle('on',k===hi));
+  if(dots)[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===hi));
+}
+const nx=()=>setH((hi+1)%hs.length);
+function initHero(){
+  hs=$$('#rs img');
+  if(!dots)return;
+  dots.innerHTML='';
+  hs.forEach((_,k)=>{
+    const b=document.createElement('button');
+    b.setAttribute('aria-label','Render '+(k+1));
+    b.onclick=()=>{setH(k); clearInterval(ha); ha=setInterval(nx,8500)};
+    dots.appendChild(b);
+  });
+  if(hs.length>1){clearInterval(ha); ha=setInterval(nx,8500)}
+  setH(0);
+}
+initHero();
+addEventListener('load',initHero);
+
+const hero=$('#hero');
+let heroScrollY=0;
+function updateHeroScroll(){
+  const h=hero.offsetHeight||760;
+  const p=Math.min(1,Math.max(0,window.scrollY/(h*.85)));
+  heroScrollY=p;
+  $('#rs').style.opacity=String(1-p*.45);
+}
+addEventListener('scroll',updateHeroScroll,{passive:true});
+hero.addEventListener('mousemove',e=>{
+  const r=hero.getBoundingClientRect(),
+        x=(e.clientX-r.left)/r.width-.5,
+        y=(e.clientY-r.top)/r.height-.5;
+  $('#rs').style.transform=`translateY(${heroScrollY*24}px) rotateY(${x*4}deg) rotateX(${-y*3}deg)`;
+});
+hero.addEventListener('mouseleave',()=>$('#rs').style.transform=`translateY(${heroScrollY*24}px)`);
+
+/* ---------- Galería 3D Giratoria — Leonida ---------- */
+(function(){
+  const ring=$('#galRing'), stage=$('#galStage');
+  const modal=$('#galModal'), gmImg=$('#gmImg');
+  if(!ring||!stage)return;
+
+  const items=[
+    {src:R+'galeria%20(1).jpg', title:'Galería de Leonida 1'},
+    {src:R+'galeria%20(2).jpg', title:'Galería de Leonida 2'},
+    {src:R+'galeria%20(3).jpg', title:'Galería de Leonida 3'},
+    {src:R+'galeria%20(4).jpg', title:'Galería de Leonida 4'},
+    {src:R+'galeria%20(5).jpg', title:'Galería de Leonida 5'},
+    {src:R+'galeria%20(6).jpg', title:'Galería de Leonida 6'}
+  ];
+  const n=items.length, step=360/n;
+  let angle=0, targetAngle=0, activeIdx=0, autoSpin=true, dragging=false, startX=0, startAngle=0, moved=false, modalIdx=0;
+
+  ring.innerHTML=items.map((it,i)=>`
+    <div class="gal-card" data-i="${i}" role="button" tabindex="0" aria-label="Ver ${it.title}">
+      <img src="${it.src}" alt="${it.title}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+      <div class="gc-cap"><i class="ph-bold ph-arrows-out-simple"></i></div>
+    </div>
+  `).join('');
+
+  const cards=$$('#galRing .gal-card');
+  function layoutCards(){
+    const w=ring.offsetWidth||210;
+    const radius=Math.round((w/2)/Math.tan(Math.PI/n))+38;
+    /* nitidez: sobremuestreo según la densidad de píxeles (2× en pantallas normales, 3× en pantallas densas) */
+    const K=Math.min(3,Math.max(2,Math.ceil((window.devicePixelRatio||1)*1.4)));
+    cards.forEach((c,i)=>{c.style.setProperty('--k',K);c.style.transform=`rotateY(${i*step}deg) translateZ(${radius}px) scale(${1/K})`});
+    /* con más imágenes el anillo es más ancho: se compensa la perspectiva para que la tarjeta frontal conserve el mismo tamaño que con las 7 originales */
+    const BASE_N=7, rb=Math.round((w/2)/Math.tan(Math.PI/BASE_N))+38, sc=1100/(1100-rb);
+    stage.style.perspective=n===BASE_N?'':Math.round(sc*radius/(sc-1))+'px';
+  }
+  layoutCards();
+  addEventListener('resize',layoutCards);
+
+  function syncActive(){
+    const norm=((Math.round(-angle/step)%n)+n)%n;
+    if(norm!==activeIdx){
+      activeIdx=norm;
+      cards.forEach((c,i)=>c.classList.toggle('active',i===activeIdx));
+    }
+  }
+  cards[0].classList.add('active');
+
+  function animate(){
+    if(autoSpin&&!dragging&&!modal.classList.contains('open')){
+      targetAngle-=0.14;
+    }
+    angle+=(targetAngle-angle)*0.1;
+    ring.style.transform=`rotateY(${angle}deg)`;
+    syncActive();
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  function openModal(idx){
+    modalIdx=((idx%n)+n)%n;
+    gmImg.src=items[modalIdx].src;
+    modal.classList.add('open');
+  }
+  function closeModal(){modal.classList.remove('open')}
+
+  stage.addEventListener('mouseenter',()=>autoSpin=false);
+  stage.addEventListener('mouseleave',()=>{if(!dragging)autoSpin=true});
+  stage.addEventListener('pointerdown',e=>{
+    dragging=true; moved=false; autoSpin=false;
+    startX=e.clientX; startAngle=targetAngle;
+    stage.classList.add('drag');
+  });
+  addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-startX;
+    if(Math.abs(dx)>5)moved=true;
+    targetAngle=startAngle+dx*0.35;
+  });
+  addEventListener('pointerup',()=>{
+    if(!dragging)return;
+    dragging=false;
+    stage.classList.remove('drag');
+    targetAngle=Math.round(targetAngle/step)*step;
+    setTimeout(()=>{if(!stage.matches(':hover'))autoSpin=true},1200);
+  });
+
+  cards.forEach((c,i)=>{
+    c.addEventListener('click',()=>{
+      if(moved)return;
+      if(i!==activeIdx){
+        const diff=((i-activeIdx+n)%n);
+        const shortest=diff>n/2?diff-n:diff;
+        targetAngle-=shortest*step;
+      }
+      openModal(i);
+    });
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); openModal(i)}});
+  });
+
+  $('#galPrev').onclick=()=>{targetAngle+=step};
+  $('#galNext').onclick=()=>{targetAngle-=step};
+  $('#galZoom').onclick=()=>openModal(activeIdx);
+  $('#gmPrev').onclick=()=>openModal(modalIdx-1);
+  $('#gmNext').onclick=()=>openModal(modalIdx+1);
+  $('#gmClose').onclick=closeModal;
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  addEventListener('keydown',e=>{
+    if(!modal.classList.contains('open'))return;
+    if(e.key==='Escape')closeModal();
+    if(e.key==='ArrowLeft')openModal(modalIdx-1);
+    if(e.key==='ArrowRight')openModal(modalIdx+1);
+  });
+})();
+
+/* ---------- Greeting Card 3D Interactiva (card.jpg) ---------- */
+(function(){
+  const card=$('#gcard'), glare=$('#gcardGlare');
+  if(!card||!glare)return;
+  const maxTilt=11;
+
+  function applyTilt(clientX,clientY){
+    const r=card.getBoundingClientRect();
+    const px=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
+    const py=Math.max(0,Math.min(1,(clientY-r.top)/r.height));
+    const rx=(0.5-py)*maxTilt*2;
+    const ry=(px-0.5)*maxTilt*2;
+    const sx=(0.5-px)*26;
+    const sy=(0.5-py)*24+22;
+    card.classList.add('tilting');
+    card.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(1.02,1.02,1.02)`;
+    card.style.boxShadow=`${sx.toFixed(1)}px ${sy.toFixed(1)}px 44px -14px rgba(8,3,24,.88), 0 0 28px rgba(255,94,168,.26)`;
+    glare.style.background=`radial-gradient(circle at ${(px*100).toFixed(1)}% ${(py*100).toFixed(1)}%, rgba(255,246,214,.42) 0%, rgba(255,94,168,.16) 36%, transparent 70%)`;
+  }
+  function resetTilt(){
+    card.classList.remove('tilting');
+    card.style.transform='';
+    card.style.boxShadow='';
+  }
+
+  card.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    applyTilt(e.clientX,e.clientY);
+  });
+  card.addEventListener('pointerleave',resetTilt);
+
+  // Interacción táctil alternativa sin bloquear el scroll
+  let tapTimer;
+  card.addEventListener('touchstart',e=>{
+    if(!e.touches[0])return;
+    clearTimeout(tapTimer);
+    card.classList.add('tap-shine');
+    applyTilt(e.touches[0].clientX,e.touches[0].clientY);
+    tapTimer=setTimeout(()=>{card.classList.remove('tap-shine'); resetTilt()},1200);
+  },{passive:true});
+})();
+
+/* ---------- Reloj real: hora, fecha y zona horaria del dispositivo ---------- */
+function clock(){
+  const now=new Date(), loc=navigator.languages&&navigator.languages.length?[...navigator.languages]:undefined;
+  $('#chm').textContent=now.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  $('#chm').dateTime=now.toISOString();
+  $('#cdate').textContent=now.toLocaleDateString(loc,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const z=new Intl.DateTimeFormat(loc,{timeZoneName:'short'}).formatToParts(now).find(p=>p.type==='timeZoneName');
+  $('#ctz').textContent=z?z.value:'';
+}
+clock();
+setInterval(clock,1000);
+
+/* ---------- Color del cielo (ciclo ambiental) ---------- */
+const EP=Date.UTC(2026,10,19);
+const PAL=[
+  [0,'#0b0b2a','#2a1760','#5a2a7a'],
+  [6,'#4f6fc0','#c98ab8','#ffb48a'],
+  [12,'#4a86c8','#b79ad8','#ffc2a0'],
+  [18,'#4a5ec0','#c15fae','#ff8f5a'],
+  [24,'#0b0b2a','#2a1760','#5a2a7a']
+];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),
+      mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
+function tick(){
+  const m=Math.floor((Date.now()-EP)/6000), mm=m%1440, H=mm/60;
+  let k=0; while(PAL[k+1][0]<=H)k++;
+  const t=(H-PAL[k][0])/(PAL[k+1][0]-PAL[k][0]), r=document.documentElement.style;
+  ['--s1','--s2','--s3'].forEach((v,i)=>r.setProperty(v,mix(hx(PAL[k][i+1]),hx(PAL[k+1][i+1]),t)));
+  r.setProperty('--sunx',(8+Math.max(0,Math.min(1,(H-5)/14))*84)+'%');
+}
+tick();
+setInterval(tick,1000);
+
+/* ---------- Mapa interactivo ---------- */
+(function(){
+  const box=$('#map'), inn=$('#in'), im=$('#mi');
+  let s=1,x=0,y=0,fit=1,nw=0,nh=0,pd=0;
+  const P=new Map(), MAX=10;
+  function apply(){
+    const W=box.clientWidth, H=box.clientHeight, w=nw*s, h=nh*s, m=60;
+    x=w<=W?(W-w)/2:Math.min(m,Math.max(W-w-m,x));
+    y=h<=H?(H-h)/2:Math.min(m,Math.max(H-h-m,y));
+    inn.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+    $('#mz').textContent=Math.round(s/fit*100)+'%';
+  }
+  function zoomAt(f,cx,cy){
+    const ns=Math.min(fit*MAX,Math.max(fit*.9,s*f)), k=ns/s;
+    x=cx-(cx-x)*k; y=cy-(cy-y)*k; s=ns; apply();
+  }
+  function reset(){
+    if(!nw)return;
+    const W=box.clientWidth, H=box.clientHeight;
+    fit=Math.min(W/nw,H/nh); s=fit; apply();
+  }
+  function load(f){
+    im.onload=()=>{nw=im.naturalWidth; nh=im.naturalHeight; im.style.width=nw+'px'; im.style.height=nh+'px'; reset()};
+    im.src=R+f;
+  }
+  load('map.jpg');
+  const rc=()=>box.getBoundingClientRect();
+  box.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const r=rc(); zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top);
+  },{passive:false});
+  box.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.mc'))return;
+    box.setPointerCapture(e.pointerId);
+    P.set(e.pointerId,[e.clientX,e.clientY]);
+    box.classList.add('drag');
+    if(P.size===2){const a=[...P.values()]; pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}
+  });
+  box.addEventListener('pointermove',e=>{
+    if(!P.has(e.pointerId))return;
+    const o=P.get(e.pointerId);
+    if(P.size===1){
+      x+=e.clientX-o[0]; y+=e.clientY-o[1];
+      P.set(e.pointerId,[e.clientX,e.clientY]); apply();
+    }else{
+      P.set(e.pointerId,[e.clientX,e.clientY]);
+      const a=[...P.values()], d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]), r=rc();
+      if(pd)zoomAt(d/pd,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top);
+      pd=d;
+    }
+  });
+  const up=e=>{P.delete(e.pointerId); pd=0; if(!P.size)box.classList.remove('drag')};
+  box.addEventListener('pointerup',up);
+  box.addEventListener('pointercancel',up);
+  box.addEventListener('dblclick',e=>{if(e.target.closest('.mc'))return; const r=rc(); zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
+  const mid=f=>zoomAt(f,box.clientWidth/2,box.clientHeight/2);
+  $('#zi').onclick=()=>mid(1.5);
+  $('#zo').onclick=()=>mid(1/1.5);
+  $('#zr').onclick=reset;
+  addEventListener('resize',()=>{if(nw)reset()});
+})();
+
+/* ---------- Protección disuasoria contra apertura directa de DevTools (F12 y atajos) ---------- */
+document.addEventListener('keydown',e=>{
+  const k=(e.key||'').toLowerCase();
+  const isF12=e.key==='F12'||e.keyCode===123;
+  const isDevShortcut=(e.ctrlKey||e.metaKey)&&e.shiftKey&&(k==='i'||k==='j'||k==='c');
+  const isMacDev=e.metaKey&&e.altKey&&(k==='i'||k==='j'||k==='c');
+  const isViewSource=(e.ctrlKey||e.metaKey)&&k==='u';
+  if(isF12||isDevShortcut||isMacDev||isViewSource){
+    e.preventDefault();
+    e.stopPropagation();
+  }
+},true);
+
+/* ---------- Indicador ONLINE real conectado a Illuxat API (usuario Luck) ---------- */
+(function(){
+  const box=$('#onlineStatus'), txt=$('#onlineText');
+  if(!box||!txt)return;
+  const ENDPOINT='https://illuxat.com/api/online/Luck';
+
+  function setStatus(state,label){
+    box.classList.remove('is-online','is-offline','is-unknown');
+    box.classList.add('is-'+state);
+    txt.textContent=label;
+  }
+
+  function classifyResponse(rawText){
+    let token=null, boolOnline=null;
+    const trimmed=(rawText||'').trim();
+    if(!trimmed)return ['unknown','Estado no disponible'];
+    try{
+      const parsed=JSON.parse(trimmed);
+      if(typeof parsed==='string'){
+        token=parsed;
+      }else if(parsed&&typeof parsed==='object'){
+        const d=(parsed.data&&typeof parsed.data==='object')?parsed.data:parsed;
+        const candidate=d.status??d.state??d.result??d.onlineStatus??parsed.status??parsed.state??(typeof parsed.data==='string'?parsed.data:null);
+        if(typeof candidate==='string')token=candidate;
+        if(typeof d.online==='boolean')boolOnline=d.online;
+        else if(typeof d.isOnline==='boolean')boolOnline=d.isOnline;
+        else if(typeof parsed.online==='boolean')boolOnline=parsed.online;
+      }
+    }catch(_){
+      token=trimmed;
+    }
+
+    if(typeof token==='string'){
+      const norm=token.trim().toUpperCase();
+      /* En Illuxat, AVAILABLE significa desconectado */
+      if(norm==='AVAILABLE'||norm==='OFFLINE'||norm==='DISCONNECTED'||norm==='NOT_ONLINE'){
+        return ['offline','Desconectado'];
+      }
+      if(norm==='ONLINE'||norm==='CONNECTED'||norm==='IN_CHAT'||norm==='ACTIVE'){
+        return ['online','En línea'];
+      }
+    }
+    if(boolOnline===false)return ['offline','Desconectado'];
+    if(boolOnline===true)return ['online','En línea'];
+    return ['unknown','Estado no disponible'];
+  }
+
+  async function checkOnline(){
+    const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+    const timer=ctrl?setTimeout(()=>ctrl.abort(),8000):0;
+    try{
+      const res=await fetch(ENDPOINT,{
+        method:'GET',
+        cache:'no-store',
+        signal:ctrl?ctrl.signal:undefined
+      });
+      if(!res.ok){
+        setStatus('unknown','Estado no disponible');
+        return;
+      }
+      const raw=await res.text();
+      const [state,label]=classifyResponse(raw);
+      setStatus(state,label);
+    }catch(_){
+      setStatus('unknown','Estado no disponible');
+    }finally{
+      if(timer)clearTimeout(timer);
+    }
+  }
+
+  checkOnline();
+  setInterval(checkOnline,45000);
+})();
+})();
+</script>
+</body>
+</html>
