@@ -2879,6 +2879,48 @@ document.addEventListener('keydown',e=>{
   }
 },true);
 
+/* ---------- Bloqueo de consola y clic derecho (disuasorio) ---------- */
+(function(){
+  /* Guardar referencias originales antes de anularlas (para la detección) */
+  const _dbg=console.debug?console.debug.bind(console):function(){};
+  const _clr=console.clear?console.clear.bind(console):function(){};
+
+  /* Anular los métodos de la consola */
+  const noop=function(){};
+  ['log','info','warn','error','debug','table','dir','dirxml','trace','group','groupCollapsed','groupEnd','time','timeEnd','timeLog','count','countReset','assert','profile','profileEnd'].forEach(m=>{
+    try{console[m]=noop}catch(_){}
+  });
+
+  /* Bloquear menú contextual (Inspeccionar) */
+  document.addEventListener('contextmenu',e=>{e.preventDefault()},true);
+
+  /* Pantalla de bloqueo cuando se detecta la consola abierta */
+  let shield=null, open=false;
+  function lock(){
+    if(shield)return;
+    shield=document.createElement('div');
+    shield.setAttribute('style','position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font:600 16px/1.4 system-ui,sans-serif;text-align:center;padding:24px');
+    shield.textContent='Cierra la consola para continuar.';
+    document.documentElement.appendChild(shield);
+  }
+  function unlock(){
+    if(shield){shield.remove();shield=null}
+  }
+
+  /* Detección: la consola abierta evalúa el getter al registrar el objeto */
+  const probe=new Image();
+  Object.defineProperty(probe,'id',{get:function(){open=true;return ''}});
+  function check(){
+    open=false;
+    _dbg(probe);
+    _clr();
+    open?lock():unlock();
+  }
+  setInterval(check,1000);
+  addEventListener('resize',check);
+  check();
+})();
+
 /* ---------- Indicador ONLINE real conectado a Illuxat API (usuario Luck) ---------- */
 (function(){
   const box=$('#onlineStatus'), txt=$('#onlineText');
